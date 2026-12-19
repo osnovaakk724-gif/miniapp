@@ -128,13 +128,35 @@
   .modal-bg { position: fixed; inset: 0; background: rgba(59, 42, 30, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); z-index: 30; display: flex; align-items: flex-end; justify-content: center; animation: fade .25s both; }
   .modal { width: 100%; max-width: 480px; background: var(--card); border-radius: 30px 30px 0 0; padding: 22px 18px calc(24px + env(safe-area-inset-bottom)); animation: up .35s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes fade { from { opacity: 0; } }
+  .pop-bg { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(59, 42, 30, .42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fade .2s both; }
+  .pop-bg.out { animation: fadeout .2s both; }
+  .pop { width: 100%; max-width: 340px; text-align: center; padding: 26px 22px 20px; border-radius: 30px; background: linear-gradient(160deg, #FFFBF5, #F3E5D2); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 30px 60px -20px rgba(59, 42, 30, .55), 0 0 0 6px rgba(255, 244, 225, .35); display: flex; flex-direction: column; gap: 10px; align-items: center; animation: popin .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .pop-bg.out .pop { animation: popout .2s ease-in both; }
+  .pop-icon { width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: -6px; background: radial-gradient(circle at 35% 30%, #D4A97F, #8A5A3C); box-shadow: 0 0 0 8px rgba(176, 139, 107, .18), 0 0 34px rgba(201, 161, 124, .75); animation: glow 1.8s ease-in-out .4s infinite alternate; }
+  .pop-bad .pop-icon { background: radial-gradient(circle at 35% 30%, #F3E2CC, #E1C6A5); box-shadow: 0 0 0 8px rgba(176, 139, 107, .14); animation: none; }
+  .pop-info .pop-icon { background: radial-gradient(circle at 35% 30%, #F3E2CC, #E1C6A5); box-shadow: 0 0 0 8px rgba(176, 139, 107, .14); animation: none; }
+  .pop-bad { animation: popin .45s cubic-bezier(.2, 1.4, .4, 1) both, shake .45s .35s both; }
+  .pop-title { font-family: 'Lora', Georgia, serif; font-size: 22px; color: var(--choco); }
+  .pop-text { font-size: 15px; line-height: 21px; color: var(--deep); }
+  .pop-btn { margin-top: 6px; }
+  .pop-btn:focus { outline: none; }
+  .pop-btn:focus-visible { outline: 3px solid var(--brown); outline-offset: 2px; }
+  .pop-ring { stroke-dasharray: 145; stroke-dashoffset: 145; animation: draw .5s .15s ease-out forwards; opacity: .55; }
+  .pop-tick { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .35s .5s ease-out forwards; }
+  @keyframes popin { from { transform: scale(.7) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes popout { to { transform: scale(.9); opacity: 0; } }
+  @keyframes fadeout { to { opacity: 0; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes glow { to { box-shadow: 0 0 0 12px rgba(176, 139, 107, .12), 0 0 48px rgba(233, 195, 143, .95); } }
+  @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+  @media (prefers-reduced-motion: reduce) { .pop, .pop-bg, .pop-icon, .pop-ring, .pop-tick { animation: none !important; stroke-dashoffset: 0 !important; } }
   @keyframes up { from { transform: translateY(40px); opacity: 0; } }
 
   /* Снежинки и искорки */
   #snow { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
   .flake { position: absolute; top: -20px; color: #fff; text-shadow: 0 0 6px rgba(138, 90, 60, .55); animation: fall linear infinite; }
   @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(240deg); } }
-  .spark { position: fixed; pointer-events: none; z-index: 40; font-size: 18px; animation: spark .9s ease-out forwards; }
+  .spark { position: fixed; pointer-events: none; z-index: 70; font-size: 18px; animation: spark .9s ease-out forwards; }
   @keyframes spark { from { transform: translate(0, 0) scale(.6); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(1.2); opacity: 0; } }
 
   @media (prefers-reduced-motion: reduce) {
@@ -170,9 +192,42 @@
   const STORE_KEY = 'nai_' + (tgUser ? tgUser.id : 'guest');
   const startPage = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('page') || '';
 
+  // Красивое окошко вместо серого системного: успех — галочка и искры, ошибка — лёгкая тряска
+  const popQueue = [];
   function notify(text) {
-    if (tg && tg.showAlert) { try { tg.showAlert(text); return; } catch (e) {} }
-    alert(text);
+    text = String(text || '');
+    popQueue.push(text);
+    if (popQueue.length === 1) showPop(text);
+  }
+  function showPop(text) {
+    const ok = /^(✅|🎉|🎁)/.test(text);
+    const bad = !ok && /(нет|не |ошиб|не хватает|закончил|истёк|заблок|лимит|слишком)/i.test(text);
+    const kind = ok ? 'ok' : (bad ? 'bad' : 'info');
+    const body = text.replace(/^(✅|🎉|🎁|⛔️|⚠️)\s*/, '');
+    const m = body.match(/^([^:.!]{3,40})[:!]\s*(.+)$/s);
+    const title = ok ? (m ? m[1] : 'Готово!') : (bad ? 'Упс' : 'Сообщение');
+    let msg = ok && m ? m[2] : body;
+    msg = msg.charAt(0).toUpperCase() + msg.slice(1);
+    const icon = kind === 'ok'
+      ? '<svg viewBox="0 0 52 52" width="58" height="58"><circle class="pop-ring" cx="26" cy="26" r="23" fill="none" stroke="#fff" stroke-width="3"/><path class="pop-tick" d="M15 27l7 7 15-16" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : kind === 'bad' ? '<span style="font-size:34px;line-height:1">🙈</span>' : '<span style="font-size:34px;line-height:1">💬</span>';
+    const wrap = document.createElement('div');
+    wrap.className = 'pop-bg';
+    wrap.innerHTML = '<div class="pop pop-' + kind + '" role="alertdialog" aria-live="assertive">' +
+      '<div class="pop-icon">' + icon + '</div>' +
+      '<b class="pop-title">' + esc(title) + '</b>' +
+      '<div class="pop-text">' + esc(msg) + '</div>' +
+      '<button class="btn full pop-btn">' + (ok ? 'Отлично!' : 'Понятно') + '</button></div>';
+    const close = () => {
+      if (wrap.classList.contains('out')) return;
+      wrap.classList.add('out');
+      setTimeout(() => { wrap.remove(); popQueue.shift(); if (popQueue.length) showPop(popQueue[0]); }, 220);
+    };
+    wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.classList.contains('pop-btn')) close(); });
+    document.body.appendChild(wrap);
+    try { tg.HapticFeedback.notificationOccurred(ok ? 'success' : (bad ? 'error' : 'warning')); } catch (e) {}
+    if (ok) setTimeout(() => burst(wrap.querySelector('.pop-icon')), 260);
+    setTimeout(() => { const b = wrap.querySelector('.pop-btn'); if (b) b.focus(); }, 50);
   }
   function haptic() { try { tg.HapticFeedback.selectionChanged(); } catch (e) {} }
 
@@ -651,7 +706,7 @@
             '<button class="btn" data-a="sub" data-v="plans" style="height:44px">Перейти на PRO</button></div>' +
             '<button class="btn soft" data-a="photo-clear" style="height:40px;font-size:13px">Убрать фото</button>'
           : srv && srv.ai
-          ? (srv.ai.photos > 0 ? '<div class="grid2"><button class="btn" data-a="photo-ai">🤖 Посчитать с AI</button><button class="btn soft" data-a="photo-clear">Убрать фото</button></div>' : '<button class="btn soft" data-a="photo-clear" style="height:40px;font-size:13px">Убрать фото</button>') +
+          ? (srv.ai.photos > 0 ? '<div class="grid2"><button class="btn" data-a="photo-ai">🤖 Посчитать</button><button class="btn soft" data-a="photo-clear">Убрать фото</button></div>' : '<button class="btn soft" data-a="photo-clear" style="height:40px;font-size:13px">Убрать фото</button>') +
             (srv.ai.photos > 0 ? '<span class="small muted">Фото сегодня: осталось ' + srv.ai.photos + ' из ' + srv.ai.photos_limit + '</span>' : refillCard('Фото'))
           : '<p class="small muted" style="margin:0">Подсчёт калорий по фото доступен с подпиской. Пока впиши данные ниже.</p>' +
             '<button class="btn soft" data-a="photo-clear" style="height:40px;font-size:13px">Убрать фото</button>')
@@ -883,7 +938,7 @@
   function modalPromo() {
     return '<div class="modal-bg" data-a="modal-close"><div class="modal stack" data-stop="1" role="dialog" aria-label="Промокод">' +
       '<div class="between"><h2 class="serif" style="font-size:24px">Промокод</h2><button class="iconbtn" data-a="modal-close" aria-label="Закрыть">×</button></div>' +
-      '<p class="muted" style="margin:0">Промокод может дать звёзды на баланс или дни подписки. Если подписка уже есть, дни добавятся к ней.</p>' +
+      '<p class="muted" style="margin:0">Промокод может дать звёзды на баланс, дни подписки или скидку на оплату. Если подписка уже есть, дни добавятся к ней.</p>' +
       '<input class="field" id="promo-in" placeholder="Например: NEWYEAR" autocomplete="off" autocapitalize="characters" maxlength="24" aria-label="Промокод" style="text-transform:uppercase;letter-spacing:1px">' +
       '<button class="btn full" data-a="promo-go">Активировать</button></div></div>';
   }
