@@ -699,11 +699,15 @@
       (bal >= 50 ? '<button class="btn soft" data-a="buy-bal" data-v="upgrade">С баланса</button>' : '') + '</div></div>' : '';
     const trial = srv && !srv.trial_used ? '<div class="card stack" style="background:linear-gradient(150deg,#F3E2CC,#E7CFAF)"><b>🎁 3 дня PRO бесплатно</b><span class="small muted">Подпишись на наш канал новостей и нажми «Получить»</span>' +
       '<div class="grid2"><button class="btn soft" data-a="news">Канал</button><button class="btn" data-a="trial">Получить</button></div></div>' : '';
-    return '<div class="screen stack">' + header('Тарифы') + current + trial + upgrade +
+    return '<div class="screen stack">' + header('Тарифы') + current + trial + promoCard() + upgrade +
       plan('basic', 'BASIC', 200, 100, ['Профиль, норма калорий и БЖУ', 'Дневник и история питания', 'Фото еды: ограниченное число в месяц', 'Вес утром натощак и вечером', 'Персональные рационы', 'Чат с AI о питании'], false) +
       plan('pro', 'PRO', 300, 150, ['Всё из BASIC', 'Больше фото еды в месяц', 'Тренировки и их анализ', 'Распорядок дня и контроль сна', 'Цели и отслеживание прогресса', 'Расширенная аналитика и советы AI'], true) +
       '<p class="small muted" style="text-align:center;margin:0">Оплата звёздами Telegram. Возврата за купленную подписку нет.</p></div>';
   }
+
+  const promoCard = () => '<div class="card stack" style="gap:10px"><b>🎟 Есть промокод?</b>' +
+    '<div class="row"><input class="field" id="promo-in" placeholder="Код" autocomplete="off" autocapitalize="characters" maxlength="24" aria-label="Промокод" style="text-transform:uppercase;letter-spacing:1px">' +
+    '<button class="btn" data-a="promo-go" style="flex:none">Активировать</button></div></div>';
 
   function screenBalance() {
     const bal = srv ? srv.balance : 0; const wd = srv ? srv.withdrawable : 0;
@@ -712,7 +716,7 @@
       '<div class="card dark glow stack center" style="padding:26px 16px;gap:4px"><span class="small" style="color:#E3CFB6">На балансе</span>' +
         '<span style="font-size:46px;font-weight:800;line-height:52px">' + bal + ' ⭐</span>' +
         '<span class="small" style="color:#E3CFB6">Можно вывести: ' + wd + ' ⭐</span></div>' + pending +
-      '<div class="grid2"><button class="btn" data-a="sub" data-v="topup">Пополнить</button><button class="btn soft" data-a="withdraw">Вывести</button></div>' +
+      '<div class="grid2"><button class="btn" data-a="sub" data-v="topup">Пополнить</button><button class="btn soft" data-a="withdraw">Вывести</button></div>' + promoCard() +
       '<p class="small muted" style="margin:0">Выводить можно звёзды за друзей и из промокодов. Пополненные звёзды идут на оплату подписки.</p>' +
       '<button class="card between" data-a="sub" data-v="friends" style="cursor:pointer;font:inherit;color:inherit"><span class="row"><span style="font-size:20px">🤝</span><span style="text-align:left"><b>Пригласить друга</b><div class="small muted">50% с каждой его покупки — сразу на баланс</div></span></span><span>›</span></button>' +
     '</div>';
