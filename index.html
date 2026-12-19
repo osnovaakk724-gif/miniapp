@@ -1,433 +1,1011 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <title>Ии-Нутрициолог</title>
-  <style>
-    :root {
-      --bg: #f6efe6;
-      --text: #3b2a20;
-      --hint: #9a7f6a;
-      --card: #ecdcc8;
-      --accent: #8b5a3c;
-      --accent-text: #fff8f0;
-      --danger: #b5462f;
-      --line: rgba(110, 75, 50, 0.22);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 16px;
-      padding: 16px 16px 90px;
-    }
-    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 24px; margin: 4px 0 16px; text-align: center; }
-    h2 { font-family: Georgia, "Times New Roman", serif; font-size: 19px; margin: 0 0 12px; }
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 8px rgba(80, 50, 30, 0.08);
-    }
-    .big { font-family: Georgia, "Times New Roman", serif; font-size: 36px; font-weight: 700; text-align: center; margin: 4px 0; }
-    .small { color: var(--hint); font-size: 14px; text-align: center; }
-    .bar { height: 12px; background: rgba(110,75,50,0.15); border-radius: 6px; overflow: hidden; margin: 12px 0 6px; }
-    .bar > div { height: 100%; width: 0%; background: var(--accent); transition: width .3s; }
-    .bar.over > div { background: var(--danger); }
-    label { display: block; font-size: 14px; color: var(--hint); margin: 10px 0 4px; }
-    input, select {
-      width: 100%;
-      padding: 12px;
-      font-size: 16px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #fffaf4;
-      color: var(--text);
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .row { display: flex; gap: 10px; }
-    .row > * { flex: 1; }
-    button {
-      width: 100%;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: 600;
-      border: none;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--accent-text);
-      margin-top: 14px;
-      cursor: pointer;
-    }
-    .seg { display: flex; gap: 8px; }
-    .seg button {
-      margin-top: 0;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--line);
-      font-weight: 500;
-    }
-    .seg button.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip {
-      width: auto;
-      margin: 0;
-      padding: 8px 12px;
-      font-size: 14px;
-      font-weight: 500;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-    }
-    .item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .item:last-child { border-bottom: none; }
-    .item .kcal { color: var(--hint); margin-right: 12px; white-space: nowrap; }
-    .del {
-      width: 32px; height: 32px; margin: 0; padding: 0;
-      background: transparent; color: var(--danger);
-      font-size: 20px; border: none;
-    }
-    .empty { color: var(--hint); text-align: center; padding: 8px 0; }
-    .tabs {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      display: flex; gap: 8px;
-      padding: 10px 16px 22px;
-      background: var(--bg);
-      border-top: 1px solid var(--line);
-    }
-    .tabs button {
-      margin: 0;
-      background: var(--card);
-      color: var(--text);
-      font-weight: 500;
-    }
-    .tabs button.on { background: var(--accent); color: var(--accent-text); }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nutritionist AI</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3E9DC; --card: #FBF6EE; --sand: #EADBC8; --tan: #D8C0A3;
+    --caramel: #B08B6B; --brown: #8A5A3C; --deep: #6E4428; --choco: #3B2A1E;
+    --muted: #75604F; --line: #E4D3BE;
+    --glass: rgba(251, 246, 238, .74);
+    --shadow: 0 14px 34px -16px rgba(110, 68, 40, .38);
+    --glow: 0 0 0 1px rgba(255, 255, 255, .55), 0 16px 40px -14px rgba(176, 139, 107, .75);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; color: var(--choco); font-family: Manrope, system-ui, sans-serif; min-height: 100vh;
+    background:
+      radial-gradient(520px 380px at 12% -8%, #FFF7EA 0, rgba(255, 247, 234, 0) 70%),
+      radial-gradient(420px 360px at 105% 18%, #EED3B3 0, rgba(238, 211, 179, 0) 70%),
+      radial-gradient(480px 420px at 40% 108%, #E9CDAA 0, rgba(233, 205, 170, 0) 70%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  #app { max-width: 480px; margin: 0 auto; padding: 18px 16px 110px; }
+  #app > .screen { animation: rise .38s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  h1, h2 { margin: 0; }
+  .serif { font-family: Lora, Georgia, serif; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .center { text-align: center; align-items: center; }
+  .card {
+    background: var(--glass); border-radius: 26px; padding: 16px;
+    border: 1px solid rgba(255, 255, 255, .65); box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .card.dark { background: linear-gradient(150deg, #4A3526, #3B2A1E 60%); color: var(--card); border-color: rgba(255, 255, 255, .08); }
+  .glow { box-shadow: var(--glow); }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .big { font-size: 28px; font-weight: 800; }
+  button, input, select { font-family: inherit; }
+  .btn {
+    position: relative; overflow: hidden; height: 52px; border: none; border-radius: 18px; color: #fff;
+    background: linear-gradient(135deg, #BE9672 0%, #8A5A3C 55%, #6E4428 100%);
+    box-shadow: 0 10px 24px -10px rgba(110, 68, 40, .8), inset 0 1px 0 rgba(255, 255, 255, .28);
+    font-size: 15px; font-weight: 700; padding: 0 18px; cursor: pointer; transition: transform .15s, filter .15s, opacity .2s;
+  }
+  .btn::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .35), rgba(255, 255, 255, 0));
+    transform: skewX(-18deg); animation: shine 4.5s ease-in-out infinite;
+  }
+  @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+  .btn:active { transform: scale(.97); filter: brightness(1.08); }
+  .btn.soft { background: linear-gradient(135deg, #E6D2B9, #D8C0A3); color: var(--choco); box-shadow: 0 8px 20px -12px rgba(110, 68, 40, .55), inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .btn.soft::after { display: none; }
+  .btn.full { width: 100%; }
+  .btn[disabled] { opacity: .4; pointer-events: none; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 22px; background: var(--glass); border: 1px solid rgba(255, 255, 255, .7); box-shadow: var(--shadow); font-weight: 700; font-size: 15px; color: var(--choco); cursor: pointer; }
+  .seg { display: grid; gap: 4px; padding: 4px; border-radius: 22px; background: var(--card); }
+  .seg button { height: 40px; border: none; border-radius: 18px; background: transparent; color: var(--choco); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .seg button.on { background: var(--choco); color: var(--card); }
+  .field { width: 100%; height: 50px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, .55); padding: 0 14px; font-size: 16px; font-weight: 600; color: var(--choco); outline: none; }
+  .field:focus { border-color: var(--caramel); box-shadow: 0 0 0 4px rgba(176, 139, 107, .2); }
+  .bar { height: 8px; border-radius: 4px; background: var(--sand); overflow: hidden; }
+  .bar > div { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #C9A17C, #8A5A3C); transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+  .iconbtn { width: 44px; height: 44px; flex: none; border-radius: 22px; border: 1px solid rgba(255, 255, 255, .7); background: var(--glass); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; color: var(--choco); cursor: pointer; }
+  .opt { height: 44px; padding: 0 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); font-weight: 700; font-size: 14px; color: var(--choco); cursor: pointer; }
+  .opt.on { border-color: var(--choco); background: var(--sand); }
+  .sw { width: 44px; height: 44px; border-radius: 22px; border: 3px solid transparent; box-shadow: inset 0 0 0 2px var(--card); cursor: pointer; }
+  .sw.on { border-color: var(--choco); }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .day { height: 60px; border-radius: 22px; background: var(--glass); border: 1px solid rgba(255, 255, 255, .6); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .day.on { background: linear-gradient(160deg, #5A4030, #3B2A1E); color: var(--card); box-shadow: 0 10px 24px -10px rgba(59, 42, 30, .8); }
+  .item { background: var(--glass); border: 1px solid rgba(255, 255, 255, .6); border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .bubble { max-width: 85%; padding: 12px 14px; font-size: 15px; line-height: 21px; border-radius: 20px; }
+  .bubble.ai { align-self: flex-start; background: var(--glass); border-bottom-left-radius: 6px; box-shadow: var(--shadow); }
+  .bubble.me { align-self: flex-end; background: linear-gradient(135deg, #A57A57, #8A5A3C); color: #fff; border-bottom-right-radius: 6px; }
+  nav { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 32px; background: rgba(59, 42, 30, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 34px -12px rgba(59, 42, 30, .7); z-index: 10; }
+  nav button { height: 48px; min-width: 48px; border: none; border-radius: 24px; background: transparent; color: #E3CFB6; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; padding: 0 12px; cursor: pointer; transition: background .25s, padding .25s; }
+  nav button.on { background: var(--bg); color: var(--choco); padding: 0 18px; box-shadow: 0 0 18px rgba(243, 233, 220, .45); }
+  .hidden { display: none !important; }
+
+  /* Анкета */
+  .ob-top { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .progress { flex: 1; height: 10px; border-radius: 5px; background: rgba(216, 192, 163, .55); overflow: hidden; }
+  .progress > div { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #D9B48C, #8A5A3C); box-shadow: 0 0 12px rgba(176, 139, 107, .8); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+  .q { font-family: Lora, Georgia, serif; font-size: 28px; line-height: 34px; text-align: center; margin: 0 0 8px; }
+  .q-sub { text-align: center; color: var(--muted); margin: 0 0 20px; font-size: 15px; line-height: 21px; }
+  .choice { width: 100%; min-height: 60px; text-align: left; padding: 14px 18px; border-radius: 20px; border: 2px solid rgba(255, 255, 255, .7); background: var(--glass); box-shadow: var(--shadow); color: var(--choco); font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: transform .15s, border-color .2s, background .2s, box-shadow .2s; }
+  .choice:active { transform: scale(.98); }
+  .choice .em { font-size: 22px; width: 28px; text-align: center; flex: none; }
+  .choice .sub { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .choice.on { border-color: var(--brown); background: linear-gradient(135deg, #F3E2CC, #EAD3B6); box-shadow: var(--glow); }
+  .ob-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(243, 233, 220, 0), var(--bg) 40%); z-index: 9; }
+  .ob-foot .btn { display: block; max-width: 448px; margin: 0 auto; width: 100%; height: 56px; font-size: 16px; }
+  .bignum { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+  .bignum input { width: 170px; height: 84px; text-align: center; font-size: 46px; font-weight: 800; border-radius: 24px; }
+  .mascot { display: flex; justify-content: center; filter: drop-shadow(0 18px 28px rgba(110, 68, 40, .35)); }
+  .mascot svg { animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+  .halo { position: relative; }
+  .halo::before { content: ''; position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 244, 225, .95), rgba(255, 244, 225, 0) 70%); z-index: -1; }
+  .spin { width: 120px; height: 120px; border-radius: 50%; border: 10px solid var(--sand); border-top-color: var(--brown); animation: sp 1s linear infinite; box-shadow: 0 0 30px rgba(176, 139, 107, .5); }
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  /* Фото еды */
+  .scan { position: relative; border-radius: 24px; overflow: hidden; background: var(--choco); }
+  .scan img { display: block; width: 100%; max-height: 320px; object-fit: cover; }
+  .scan::before, .scan::after { content: ''; position: absolute; width: 46px; height: 46px; border: 4px solid #F3DFC4; }
+  .scan::before { top: 14px; left: 14px; border-right: none; border-bottom: none; border-radius: 16px 0 0 0; }
+  .scan::after { bottom: 14px; right: 14px; border-left: none; border-top: none; border-radius: 0 0 16px 0; }
+  .scanline { position: absolute; left: 8%; right: 8%; height: 3px; border-radius: 2px; background: #F6E3C8; box-shadow: 0 0 16px 4px rgba(246, 227, 200, .8); animation: scan 2.2s ease-in-out infinite; }
+  @keyframes scan { 0%, 100% { top: 12%; } 50% { top: 86%; } }
+
+  /* Модальное окно */
+  .modal-bg { position: fixed; inset: 0; background: rgba(59, 42, 30, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); z-index: 30; display: flex; align-items: flex-end; justify-content: center; animation: fade .25s both; }
+  .modal { width: 100%; max-width: 480px; background: var(--card); border-radius: 30px 30px 0 0; padding: 22px 18px calc(24px + env(safe-area-inset-bottom)); animation: up .35s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+
+  /* Снежинки и искорки */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+  .flake { position: absolute; top: -20px; color: #fff; text-shadow: 0 0 6px rgba(138, 90, 60, .55); animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(240deg); } }
+  .spark { position: fixed; pointer-events: none; z-index: 40; font-size: 18px; animation: spark .9s ease-out forwards; }
+  @keyframes spark { from { transform: translate(0, 0) scale(.6); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(1.2); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    #snow { display: none; }
+  }
+</style>
 </head>
 <body>
-
-  <!-- ЭКРАН 1: СЕГОДНЯ -->
-  <div id="screen-today">
-    <h1>☕ Сегодня</h1>
-
-    <div class="card">
-      <div class="small">Съедено / норма</div>
-      <div class="big" id="sum-text">0 / —</div>
-      <div class="bar" id="bar"><div id="bar-fill"></div></div>
-      <div class="small" id="left-text">Заполни профиль, чтобы узнать свою норму</div>
-    </div>
-
-    <div class="card">
-      <h2>Добавить еду</h2>
-      <label for="food-name">Что съела</label>
-      <input id="food-name" type="text" placeholder="Например: омлет">
-      <label for="food-kcal">Калории</label>
-      <input id="food-kcal" type="number" inputmode="numeric" placeholder="Например: 250">
-      <button id="add-btn">Добавить</button>
-
-      <label>Быстро добавить (примерно)</label>
-      <div class="chips" id="chips"></div>
-    </div>
-
-    <div class="card">
-      <h2>Что съедено сегодня</h2>
-      <div id="list"></div>
-    </div>
-  </div>
-
-  <!-- ЭКРАН 2: ПРОФИЛЬ -->
-  <div id="screen-profile" class="hidden">
-    <h1>👤 Профиль</h1>
-
-    <div class="card">
-      <label>Пол</label>
-      <div class="seg" id="sex">
-        <button data-v="f">Женский</button>
-        <button data-v="m">Мужской</button>
-      </div>
-
-      <div class="row">
-        <div>
-          <label for="age">Возраст</label>
-          <input id="age" type="number" inputmode="numeric" placeholder="лет">
-        </div>
-        <div>
-          <label for="height">Рост</label>
-          <input id="height" type="number" inputmode="numeric" placeholder="см">
-        </div>
-        <div>
-          <label for="weight">Вес</label>
-          <input id="weight" type="number" inputmode="decimal" placeholder="кг">
-        </div>
-      </div>
-
-      <label for="activity">Активность</label>
-      <select id="activity">
-        <option value="1.2">Почти не двигаюсь</option>
-        <option value="1.375">Спорт 1–3 раза в неделю</option>
-        <option value="1.55">Спорт 3–5 раз в неделю</option>
-        <option value="1.725">Спорт почти каждый день</option>
-      </select>
-
-      <label for="goal">Цель</label>
-      <select id="goal">
-        <option value="0.85">Похудеть</option>
-        <option value="1" selected>Держать вес</option>
-        <option value="1.15">Набрать вес</option>
-      </select>
-
-      <button id="save-btn">Рассчитать и сохранить</button>
-    </div>
-
-    <div class="card hidden" id="result">
-      <div class="small">Твоя дневная норма</div>
-      <div class="big" id="norm-text">—</div>
-      <div class="small">ккал в день (примерный расчёт)</div>
-    </div>
-  </div>
-
-  <!-- НИЖНИЕ ВКЛАДКИ -->
-  <div class="tabs">
-    <button id="tab-today" class="on">☕ Сегодня</button>
-    <button id="tab-profile">👤 Профиль</button>
-  </div>
+<div id="app"></div>
+<nav id="nav" class="hidden" aria-label="Разделы"></nav>
+<div id="snow" aria-hidden="true"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="gal" accept="image/*" hidden>
 
 <script>
-  var tg = window.Telegram ? window.Telegram.WebApp : null;
+  // ---------- Настройки (позже их будет присылать сервер из админки) ----------
+  const SETTINGS = {
+    snow: true,                                   // новогодние снежинки: включает и выключает админ
+    newsUrl: 'https://t.me/NutritionistagentNews',
+    botName: 'Nutritionistagent',
+    api: 'https://83-141-85-55.sslip.io'   // адрес нашего сервера
+  };
+
+  // ---------- Telegram ----------
+  const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) {
-    tg.ready(); tg.expand();
-    try { tg.setHeaderColor("#f6efe6"); tg.setBackgroundColor("#f6efe6"); } catch (e) {}
+    tg.ready();
+    tg.expand();
+    try { tg.setHeaderColor('#F3E9DC'); tg.setBackgroundColor('#F3E9DC'); } catch (e) {}
+  }
+  const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+  const STORE_KEY = 'nai_' + (tgUser ? tgUser.id : 'guest');
+  const startPage = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || new URLSearchParams(location.search).get('page') || '';
+
+  function notify(text) {
+    if (tg && tg.showAlert) { try { tg.showAlert(text); return; } catch (e) {} }
+    alert(text);
+  }
+  function haptic() { try { tg.HapticFeedback.selectionChanged(); } catch (e) {} }
+
+  // ---------- Данные (пока в памяти телефона, позже на сервере) ----------
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  let db = load();
+  db.days = db.days || {};
+  db.chat = db.chat || [];
+  db.avatar = db.avatar || { style: 0, hair: 1, skin: 1, outfit: 1 };
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch (e) {} }
+
+  const dateKey = (d) => d.toLocaleDateString('sv-SE');
+  const todayKey = () => dateKey(new Date());
+  function day(key) {
+    key = key || todayKey();
+    if (!db.days[key]) db.days[key] = { meals: [], water: 0, wMorning: null, wEvening: null };
+    return db.days[key];
   }
 
-  // ---------- Хранилище: облако Telegram, а если его нет — память браузера ----------
-  function hasCloud() {
-    return tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9");
-  }
-  function saveData(key, value) {
-    var text = JSON.stringify(value);
-    if (hasCloud()) { tg.CloudStorage.setItem(key, text, function () {}); }
-    try { localStorage.setItem(key, text); } catch (e) {}
-  }
-  function loadData(key, done) {
-    function fromLocal() {
-      try { var t = localStorage.getItem(key); done(t ? JSON.parse(t) : null); }
-      catch (e) { done(null); }
-    }
-    if (hasCloud()) {
-      tg.CloudStorage.getItem(key, function (err, t) {
-        if (err || !t) { fromLocal(); return; }
-        try { done(JSON.parse(t)); } catch (e) { fromLocal(); }
-      });
-    } else { fromLocal(); }
-  }
-
-  function showMessage(text) {
-    if (tg && tg.showAlert) { tg.showAlert(text); } else { alert(text); }
-  }
-  function vibrate() {
-    if (tg && tg.HapticFeedback) { tg.HapticFeedback.impactOccurred("light"); }
-  }
-
-  // ---------- Данные ----------
-  function todayKey() {
-    var d = new Date();
-    var m = String(d.getMonth() + 1).padStart(2, "0");
-    var day = String(d.getDate()).padStart(2, "0");
-    return "day_" + d.getFullYear() + "-" + m + "-" + day;
-  }
-  var profile = null;   // { sex, age, height, weight, activity, goal, norm }
-  var foods = [];       // [{ name, kcal }]
-
-  // ---------- Вкладки ----------
-  var tabToday = document.getElementById("tab-today");
-  var tabProfile = document.getElementById("tab-profile");
-  var screenToday = document.getElementById("screen-today");
-  var screenProfile = document.getElementById("screen-profile");
-
-  function openTab(name) {
-    var isToday = name === "today";
-    screenToday.classList.toggle("hidden", !isToday);
-    screenProfile.classList.toggle("hidden", isToday);
-    tabToday.classList.toggle("on", isToday);
-    tabProfile.classList.toggle("on", !isToday);
-    window.scrollTo(0, 0);
-  }
-  tabToday.onclick = function () { openTab("today"); };
-  tabProfile.onclick = function () { openTab("profile"); };
-
-  // ---------- Экран «Сегодня» ----------
-  var quick = [
-    { name: "Яблоко", kcal: 80 },
-    { name: "Банан", kcal: 105 },
-    { name: "Яйцо", kcal: 75 },
-    { name: "Гречка, 200 г", kcal: 220 },
-    { name: "Куриная грудка, 150 г", kcal: 250 },
-    { name: "Творог 5%, 200 г", kcal: 240 },
-    { name: "Кофе с молоком", kcal: 60 }
+  // ---------- Справочники ----------
+  const ACTIVITY = [
+    ['Сидячая', 'Работа за компьютером, почти нет тренировок', 1.2],
+    ['Слегка активная', 'Много хожу пешком или 1–3 тренировки в неделю', 1.375],
+    ['Активная', 'Работа на ногах или 3–5 тренировок в неделю', 1.55],
+    ['Очень активная', 'Физический труд или 6–7 тренировок в неделю', 1.725],
+    ['Спортсмен', 'Тяжёлые тренировки каждый день', 1.9]
   ];
-  var chipsBox = document.getElementById("chips");
-  quick.forEach(function (q) {
-    var b = document.createElement("button");
-    b.className = "chip";
-    b.textContent = q.name + " · " + q.kcal;
-    b.onclick = function () { addFood(q.name, q.kcal); };
-    chipsBox.appendChild(b);
-  });
+  const GOALS = [['Похудеть', -0.15, '⬇️'], ['Питаться лучше, не меняя вес', 0, '🥗'], ['Набрать вес', 0.10, '⬆️'], ['Нарастить мышцы', 0.10, '💪']];
+  const DIETS = [['Обычное', 'Ем всё', '🍽'], ['Пескетарианство', 'Без мяса, но с рыбой', '🐟'], ['Вегетарианство', 'Без мяса и рыбы', '🥦'], ['Веганство', 'Только растительное', '🌱']];
+  const ACHIEVE = [['Больше энергии', '⚡️'], ['Лучше спать', '🌙'], ['Полезные привычки', '🌿'], ['Уверенность в себе', '✨'], ['Здоровое сердце', '❤️']];
+  const BLOCKERS = [['Не хватает времени', '⏰'], ['Срываюсь', '🍫'], ['Не знаю, что есть', '🤔'], ['Нет мотивации', '😮‍💨'], ['Много перекусов', '🍪']];
+  const DISHES = [['Из ресторанов и доставки', '🛵'], ['Домашние', '🏠'], ['И то, и другое', '🔀']];
+  const TRACK = [['Фото — пусть AI всё посчитает', '📷'], ['Вводить вручную', '✍️'], ['По ситуации', '🔁']];
+  const EMOTIONS = [['Стресс', '😣'], ['Скука', '😐'], ['Усталость', '😴'], ['Нет, не заедаю', '🙂']];
+  const SCHEDULE = [['Обычный рабочий день', '🏢'], ['Сменный график', '🔄'], ['Ночные смены', '🌃'], ['Свободный график', '🏖']];
+  const WEEKEND_DAYS = [['Пятница и суббота', [4, 5]], ['Пятница, суббота и воскресенье', [4, 5, 6]], ['Суббота и воскресенье', [5, 6]]];
 
-  function addFood(name, kcal) {
-    foods.push({ name: name, kcal: kcal });
-    saveData(todayKey(), foods);
-    vibrate();
-    drawToday();
+  // ---------- Расчёт нормы ----------
+  function calcNorms(p) {
+    const bmr = 10 * p.weight + 6.25 * p.height - 5 * p.age + (p.gender === 'm' ? 5 : -161);
+    let goalK = GOALS[p.goal][1];
+    if (p.age < 18 && goalK < 0) goalK = 0; // до 18 лет без дефицита калорий
+    let kcal = bmr * ACTIVITY[p.activity][2] * (1 + goalK);
+    kcal = Math.max(kcal, p.gender === 'm' ? 1500 : 1200);
+    const sport = p.goal === 3 || p.activity >= 3;
+    const proteinPerKg = sport ? (goalK < 0 ? 2.0 : 1.8) : (goalK === 0 ? 1.2 : 1.6);
+    const protein = proteinPerKg * p.weight;
+    const fat = kcal * 0.25 / 9;
+    const carbs = Math.max(kcal - protein * 4 - fat * 9, 0) / 4;
+    return { kcal: Math.round(kcal), protein: Math.round(protein), fat: Math.round(fat), carbs: Math.round(carbs) };
+  }
+  // Выходные чуть больше, будни чуть меньше — за неделю выходит та же сумма
+  function weekPlan(p) {
+    const base = p.norms.kcal; const wd = p.weekend || [];
+    if (!wd.length) return null;
+    const bonus = Math.round(base * 0.1);
+    const minus = Math.round(bonus * wd.length / (7 - wd.length));
+    return { days: wd, high: base + bonus, low: base - minus };
+  }
+  function normFor(date) {
+    const p = db.profile; const plan = weekPlan(p);
+    if (!plan) return p.norms.kcal;
+    return plan.days.includes((date.getDay() + 6) % 7) ? plan.high : plan.low;
+  }
+  // Примерный срок до цели: −0,5 кг или +0,25 кг в неделю
+  function goalDate(p) {
+    if (!p.target || p.target === p.weight) return null;
+    if (p.age < 18 && p.target < p.weight) return null;
+    const rate = p.target < p.weight ? 0.5 : 0.25;
+    const weeks = Math.max(Math.ceil(Math.abs(p.weight - p.target) / rate), 1);
+    const d = new Date(); d.setDate(d.getDate() + weeks * 7);
+    return { date: d, weeks };
   }
 
-  document.getElementById("add-btn").onclick = function () {
-    var nameInput = document.getElementById("food-name");
-    var kcalInput = document.getElementById("food-kcal");
-    var name = nameInput.value.trim();
-    var kcal = Math.round(Number(kcalInput.value));
-    if (!name) { showMessage("Напиши, что ты съела"); return; }
-    if (!kcal || kcal <= 0) { showMessage("Укажи калории числом"); return; }
-    addFood(name, kcal);
-    nameInput.value = "";
-    kcalInput.value = "";
-    nameInput.blur(); kcalInput.blur();
-  };
+  // ---------- Аватар ----------
+  const SKIN = ['#F3D2B5', '#E8B896', '#C98E66', '#9C6644', '#6B4430'];
+  const SHADE = ['#E6BE9C', '#D9A57F', '#B67A54', '#875637', '#5A3826'];
+  const HAIR = ['#2B1D16', '#5A3825', '#8A5A3C', '#C9A27C', '#B5523B'];
+  const OUTFIT = ['#D8C0A3', '#B08B6B', '#6E4428', '#3B2A1E'];
 
-  function drawToday() {
-    var total = foods.reduce(function (s, f) { return s + f.kcal; }, 0);
-    var norm = profile ? profile.norm : 0;
+  function avatarSVG(size) {
+    const a = db.avatar;
+    const f = !db.profile || db.profile.gender !== 'm';
+    const h = HAIR[a.hair];
+    const back = f ? (a.style === 0
+      ? '<path d="M30 58c0-22 13-36 30-36s30 14 30 36v34H30z" fill="' + h + '"/>'
+      : '<path d="M33 56c0-21 12-34 27-34s27 13 27 34v16c0 4-3 6-7 6H40c-4 0-7-2-7-6z" fill="' + h + '"/>') : '';
+    const front = f
+      ? '<path d="M38 54c0-16 10-27 22-27s23 9 23 25c-8-2-17-8-22-15-4 8-13 15-23 17z" fill="' + h + '"/>'
+      : (a.style === 0
+        ? '<path d="M38 52c0-15 10-25 22-25s22 9 22 23c-5-5-12-8-22-8s-17 4-22 10z" fill="' + h + '"/>'
+        : '<path d="M40 46c3-12 11-18 20-18s17 6 20 18c-6-4-13-6-20-6s-14 2-20 6z" fill="' + h + '"/>');
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 120 120" role="img" aria-label="Аватар">' +
+      '<circle cx="60" cy="60" r="60" fill="#E3CFB6"/>' + back +
+      '<path d="M22 120c0-22 17-34 38-34s38 12 38 34z" fill="' + OUTFIT[a.outfit] + '"/>' +
+      '<rect x="52" y="72" width="16" height="16" rx="6" fill="' + SHADE[a.skin] + '"/>' +
+      '<ellipse cx="60" cy="56" rx="21" ry="24" fill="' + SKIN[a.skin] + '"/>' + front +
+      '<circle cx="52" cy="58" r="2.2" fill="#3B2A1E"/><circle cx="68" cy="58" r="2.2" fill="#3B2A1E"/>' +
+      '<path d="M54 67q6 5 12 0" fill="none" stroke="#3B2A1E" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
 
-    document.getElementById("sum-text").textContent = total + " / " + (norm || "—");
+  // ---------- Талисман Пушок ----------
+  const PUSHOK = { plain: "<g><defs><radialGradient id=\"fur__ID__\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#E2B788\"/><stop offset=\".55\" stop-color=\"#B98457\"/><stop offset=\"1\" stop-color=\"#7A4C2E\"/></radialGradient><radialGradient id=\"belly__ID__\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#FFF4E4\"/><stop offset=\"1\" stop-color=\"#EBD3B2\"/></radialGradient><radialGradient id=\"bowl__ID__\" cx=\"40%\" cy=\"20%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#FBF6EE\"/><stop offset=\"1\" stop-color=\"#D8C0A3\"/></radialGradient></defs><ellipse cx=\"200\" cy=\"408\" rx=\"120\" ry=\"16\" fill=\"#6E4428\" opacity=\".18\"/><circle cx=\"104\" cy=\"152\" r=\"34\" fill=\"#A8744B\"/><circle cx=\"104\" cy=\"152\" r=\"19\" fill=\"#E7B79B\"/><circle cx=\"296\" cy=\"152\" r=\"34\" fill=\"#A8744B\"/><circle cx=\"296\" cy=\"152\" r=\"19\" fill=\"#E7B79B\"/><ellipse cx=\"150\" cy=\"388\" rx=\"38\" ry=\"22\" fill=\"#8A5A3C\"/><ellipse cx=\"250\" cy=\"388\" rx=\"38\" ry=\"22\" fill=\"#8A5A3C\"/><ellipse cx=\"150\" cy=\"392\" rx=\"20\" ry=\"9\" fill=\"#E7B79B\" opacity=\".8\"/><ellipse cx=\"250\" cy=\"392\" rx=\"20\" ry=\"9\" fill=\"#E7B79B\" opacity=\".8\"/><path d=\"M328.0,250.0 Q340.3,268.6 324.3,283.5 Q333.8,305.5 313.3,315.1 Q316.7,338.1 295.8,342.8 Q294.8,367.0 272.7,365.2 Q266.3,388.2 245.4,380.9 Q233.3,397.8 215.4,389.0 Q200.0,401.9 184.6,389.0 Q165.6,402.7 154.6,380.9 Q134.7,386.1 127.3,365.2 Q106.7,365.1 104.2,342.8 Q80.1,340.5 86.7,315.1 Q66.6,305.3 75.7,283.5 Q55.9,269.1 72.0,250.0 Q58.1,231.2 75.7,216.5 Q65.6,194.2 86.7,184.9 Q84.4,162.8 104.2,157.2 Q105.1,132.9 127.3,134.8 Q133.0,110.4 154.6,119.1 Q166.0,99.3 184.6,111.0 Q200.0,93.5 215.4,111.0 Q234.2,98.4 245.4,119.1 Q264.8,115.0 272.7,134.8 Q295.4,132.3 295.8,157.2 Q317.8,161.1 313.3,184.9 Q332.4,195.1 324.3,216.5 Q339.0,231.5 328.0,250.0Z\" fill=\"url(#fur__ID__)\"/><path d=\"M256,182 l5.4,-3.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M179,138 l1.2,-8.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M176,136 l1.0,-8.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M120,317 l-5.8,2.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M98,290 l-6.0,-0.5\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M247,202 l5.6,-3.2\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M247,308 l1.9,8.6\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M281,231 l5.9,1.6\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M147,192 l-2.2,-8.4\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M120,246 l-5.4,-3.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M146,329 l-5.2,4.6\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M108,192 l-3.6,-7.2\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M155,144 l-0.2,-9.0\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M269,155 l5.3,-4.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M167,185 l-0.6,-9.0\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M271,159 l5.3,-4.1\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M274,195 l5.9,-1.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M184,175 l1.0,-8.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M244,165 l4.7,-5.5\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M268,154 l5.2,-4.5\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M286,308 l3.5,7.4\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M143,289 l-5.9,1.5\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M243,202 l5.5,-3.5\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M153,206 l-2.6,-8.1\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M185,168 l1.2,-8.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M281,168 l5.6,-3.1\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M88,246 l-5.4,-3.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M150,211 l-3.1,-7.7\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M148,203 l-2.8,-8.0\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M301,280 l4.7,5.6\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><ellipse cx=\"160\" cy=\"170\" rx=\"40\" ry=\"22\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 160 170)\"/><ellipse cx=\"200\" cy=\"300\" rx=\"70\" ry=\"66\" fill=\"url(#belly__ID__)\"/><ellipse cx=\"160\" cy=\"218\" rx=\"17\" ry=\"21\" fill=\"#2A1B12\"/><ellipse cx=\"240\" cy=\"218\" rx=\"17\" ry=\"21\" fill=\"#2A1B12\"/><circle cx=\"166\" cy=\"210\" r=\"7\" fill=\"#fff\"/><circle cx=\"246\" cy=\"210\" r=\"7\" fill=\"#fff\"/><circle cx=\"155\" cy=\"226\" r=\"3\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"235\" cy=\"226\" r=\"3\" fill=\"#fff\" opacity=\".8\"/><ellipse cx=\"134\" cy=\"252\" rx=\"16\" ry=\"9\" fill=\"#E8907A\" opacity=\".55\"/><ellipse cx=\"266\" cy=\"252\" rx=\"16\" ry=\"9\" fill=\"#E8907A\" opacity=\".55\"/><path d=\"M190 240 q10 -6 20 0 q-4 10 -10 11 q-6 -1 -10 -11z\" fill=\"#4A2E1E\"/><path d=\"M184 256 q8 10 16 0 q8 10 16 0\" fill=\"none\" stroke=\"#4A2E1E\" stroke-width=\"4\" stroke-linecap=\"round\"/><g><ellipse cx=\"200\" cy=\"320\" rx=\"62\" ry=\"14\" fill=\"#7FA35A\"/><circle cx=\"168\" cy=\"312\" r=\"15\" fill=\"#8FB066\"/><circle cx=\"196\" cy=\"304\" r=\"17\" fill=\"#9DBC70\"/><circle cx=\"226\" cy=\"312\" r=\"14\" fill=\"#7C9A5A\"/><circle cx=\"184\" cy=\"314\" r=\"8\" fill=\"#D9503F\"/><circle cx=\"214\" cy=\"306\" r=\"7\" fill=\"#E2654F\"/><circle cx=\"236\" cy=\"318\" r=\"6\" fill=\"#F2B544\"/><path d=\"M136 320 h128 q-6 58 -64 58 q-58 0 -64 -58z\" fill=\"url(#bowl__ID__)\"/><path d=\"M150 336 q50 14 100 0\" fill=\"none\" stroke=\"#B08B6B\" stroke-width=\"3\" opacity=\".5\"/></g><ellipse cx=\"134\" cy=\"334\" rx=\"26\" ry=\"20\" fill=\"#A8744B\" transform=\"rotate(-20 134 334)\"/><ellipse cx=\"266\" cy=\"334\" rx=\"26\" ry=\"20\" fill=\"#A8744B\" transform=\"rotate(20 266 334)\"/><path d=\"M200 118 q-4 -26 10 -40\" fill=\"none\" stroke=\"#6E8B4E\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M208 82 q30 -22 54 -6 q-26 26 -54 6z\" fill=\"#8FB066\"/><path d=\"M206 86 q-26 -24 -48 -10 q22 24 48 10z\" fill=\"#7C9A5A\"/></g>",
+    hat: "<g><defs><radialGradient id=\"fur__ID__\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#E2B788\"/><stop offset=\".55\" stop-color=\"#B98457\"/><stop offset=\"1\" stop-color=\"#7A4C2E\"/></radialGradient><radialGradient id=\"belly__ID__\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#FFF4E4\"/><stop offset=\"1\" stop-color=\"#EBD3B2\"/></radialGradient><radialGradient id=\"bowl__ID__\" cx=\"40%\" cy=\"20%\" r=\"90%\"><stop offset=\"0\" stop-color=\"#FBF6EE\"/><stop offset=\"1\" stop-color=\"#D8C0A3\"/></radialGradient></defs><ellipse cx=\"200\" cy=\"408\" rx=\"120\" ry=\"16\" fill=\"#6E4428\" opacity=\".18\"/><circle cx=\"104\" cy=\"152\" r=\"34\" fill=\"#A8744B\"/><circle cx=\"104\" cy=\"152\" r=\"19\" fill=\"#E7B79B\"/><circle cx=\"296\" cy=\"152\" r=\"34\" fill=\"#A8744B\"/><circle cx=\"296\" cy=\"152\" r=\"19\" fill=\"#E7B79B\"/><ellipse cx=\"150\" cy=\"388\" rx=\"38\" ry=\"22\" fill=\"#8A5A3C\"/><ellipse cx=\"250\" cy=\"388\" rx=\"38\" ry=\"22\" fill=\"#8A5A3C\"/><ellipse cx=\"150\" cy=\"392\" rx=\"20\" ry=\"9\" fill=\"#E7B79B\" opacity=\".8\"/><ellipse cx=\"250\" cy=\"392\" rx=\"20\" ry=\"9\" fill=\"#E7B79B\" opacity=\".8\"/><path d=\"M328.0,250.0 Q341.6,268.8 324.3,283.5 Q336.2,306.5 313.3,315.1 Q319.5,340.2 295.8,342.8 Q293.2,365.1 272.7,365.2 Q266.7,388.9 245.4,380.9 Q234.4,402.7 215.4,389.0 Q200.0,406.0 184.6,389.0 Q166.0,400.7 154.6,380.9 Q134.6,386.3 127.3,365.2 Q106.3,365.7 104.2,342.8 Q84.0,337.5 86.7,315.1 Q69.0,304.4 75.7,283.5 Q57.4,268.9 72.0,250.0 Q59.4,231.3 75.7,216.5 Q64.6,193.8 86.7,184.9 Q85.0,163.2 104.2,157.2 Q104.0,131.5 127.3,134.8 Q133.5,111.4 154.6,119.1 Q165.5,96.8 184.6,111.0 Q200.0,92.5 215.4,111.0 Q234.5,97.0 245.4,119.1 Q266.2,112.1 272.7,134.8 Q292.4,136.0 295.8,157.2 Q318.6,160.5 313.3,184.9 Q331.6,195.4 324.3,216.5 Q340.7,231.3 328.0,250.0Z\" fill=\"url(#fur__ID__)\"/><path d=\"M155,169 l-0.9,-8.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M107,311 l-5.9,1.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M141,196 l-2.7,-8.0\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M100,266 l-5.8,-2.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M158,311 l-5.2,4.6\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M100,226 l-4.9,-5.2\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M290,198 l6.0,-0.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M227,192 l4.6,-5.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M128,168 l-2.1,-8.4\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M270,275 l4.5,5.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M125,293 l-6.0,0.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M210,186 l3.2,-7.6\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M263,274 l4.4,6.1\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M245,298 l2.3,8.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M303,232 l5.8,2.1\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M274,298 l3.5,7.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M144,331 l-5.2,4.6\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M133,206 l-3.5,-7.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M263,317 l2.3,8.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M183,166 l1.1,-8.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M261,286 l3.7,7.1\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M136,321 l-5.5,3.5\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M216,166 l3.4,-7.4\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M229,155 l4.0,-6.8\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M128,286 l-6.0,0.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M103,253 l-5.6,-3.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M116,300 l-6.0,0.9\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M129,269 l-5.9,-1.4\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><path d=\"M106,227 l-4.9,-5.3\" stroke=\"#F0D2AE\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".55\"/><ellipse cx=\"160\" cy=\"170\" rx=\"40\" ry=\"22\" fill=\"#fff\" opacity=\".22\" transform=\"rotate(-25 160 170)\"/><ellipse cx=\"200\" cy=\"300\" rx=\"70\" ry=\"66\" fill=\"url(#belly__ID__)\"/><ellipse cx=\"160\" cy=\"218\" rx=\"17\" ry=\"21\" fill=\"#2A1B12\"/><ellipse cx=\"240\" cy=\"218\" rx=\"17\" ry=\"21\" fill=\"#2A1B12\"/><circle cx=\"166\" cy=\"210\" r=\"7\" fill=\"#fff\"/><circle cx=\"246\" cy=\"210\" r=\"7\" fill=\"#fff\"/><circle cx=\"155\" cy=\"226\" r=\"3\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"235\" cy=\"226\" r=\"3\" fill=\"#fff\" opacity=\".8\"/><ellipse cx=\"134\" cy=\"252\" rx=\"16\" ry=\"9\" fill=\"#E8907A\" opacity=\".55\"/><ellipse cx=\"266\" cy=\"252\" rx=\"16\" ry=\"9\" fill=\"#E8907A\" opacity=\".55\"/><path d=\"M190 240 q10 -6 20 0 q-4 10 -10 11 q-6 -1 -10 -11z\" fill=\"#4A2E1E\"/><path d=\"M184 256 q8 10 16 0 q8 10 16 0\" fill=\"none\" stroke=\"#4A2E1E\" stroke-width=\"4\" stroke-linecap=\"round\"/><g><ellipse cx=\"200\" cy=\"320\" rx=\"62\" ry=\"14\" fill=\"#7FA35A\"/><circle cx=\"168\" cy=\"312\" r=\"15\" fill=\"#8FB066\"/><circle cx=\"196\" cy=\"304\" r=\"17\" fill=\"#9DBC70\"/><circle cx=\"226\" cy=\"312\" r=\"14\" fill=\"#7C9A5A\"/><circle cx=\"184\" cy=\"314\" r=\"8\" fill=\"#D9503F\"/><circle cx=\"214\" cy=\"306\" r=\"7\" fill=\"#E2654F\"/><circle cx=\"236\" cy=\"318\" r=\"6\" fill=\"#F2B544\"/><path d=\"M136 320 h128 q-6 58 -64 58 q-58 0 -64 -58z\" fill=\"url(#bowl__ID__)\"/><path d=\"M150 336 q50 14 100 0\" fill=\"none\" stroke=\"#B08B6B\" stroke-width=\"3\" opacity=\".5\"/></g><ellipse cx=\"134\" cy=\"334\" rx=\"26\" ry=\"20\" fill=\"#A8744B\" transform=\"rotate(-20 134 334)\"/><ellipse cx=\"266\" cy=\"334\" rx=\"26\" ry=\"20\" fill=\"#A8744B\" transform=\"rotate(20 266 334)\"/><g transform=\"translate(118,70) rotate(-12)\"><path d=\"M10 90 Q70 -30 150 70 Z\" fill=\"#C8463A\"/><path d=\"M0 86 Q80 54 160 70 L156 96 Q80 80 4 110 Z\" fill=\"#FFF7EE\"/><circle cx=\"156\" cy=\"66\" r=\"16\" fill=\"#FFF7EE\"/></g></g>" };
+  let finikId = 0;
+  const petName = () => (db.petName || 'Пушок');
+  function finik(size) {
+    const id = 'p' + (finikId++);
+    return '<svg width="' + size + '" height="' + Math.round(size * 1.1) + '" viewBox="0 0 400 440" role="img" aria-label="' + esc(petName()) + '">' + (SETTINGS.snow ? PUSHOK.hat : PUSHOK.plain).split('__ID__').join(id) + '</svg>';
+  }
 
-    var bar = document.getElementById("bar");
-    var fill = document.getElementById("bar-fill");
-    var leftText = document.getElementById("left-text");
-    if (norm) {
-      fill.style.width = Math.min(100, Math.round(total / norm * 100)) + "%";
-      bar.classList.toggle("over", total > norm);
-      leftText.textContent = total <= norm
-        ? "Осталось " + (norm - total) + " ккал"
-        : "Больше нормы на " + (total - norm) + " ккал";
-    } else {
-      fill.style.width = "0%";
-      bar.classList.remove("over");
-      leftText.textContent = "Заполни профиль, чтобы узнать свою норму";
+  // ---------- Вспомогательное ----------
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
+  const fmt = (n) => String(n).replace('.', ',');
+  const kfmt = (n) => Number(n).toLocaleString('ru-RU');
+  const dfmt = (d) => d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  const star = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#C08A3E" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+  const back = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  const balanceChip = () => '<button class="chip" data-a="sub" data-v="balance" aria-label="Баланс в звёздах">' + star + (srv ? srv.balance : db.balance || 0) + '</button>';
+  const header = (title) => '<div class="between"><div class="row"><button class="iconbtn" data-a="sub" data-v="" aria-label="Назад">' + back + '</button><h1 class="serif" style="font-size:26px">' + title + '</h1></div>' + balanceChip() + '</div>';
+
+  function totals() {
+    const t = { kcal: 0, protein: 0, fat: 0, carbs: 0 };
+    day().meals.forEach((m) => { t.kcal += m.kcal; t.protein += m.protein; t.fat += m.fat; t.carbs += m.carbs; });
+    return t;
+  }
+
+  function burst(el) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    for (let i = 0; i < 12; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark'; s.textContent = i % 3 ? '✦' : '✨';
+      s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+      s.style.color = ['#C08A3E', '#B08B6B', '#E9C38F'][i % 3];
+      const ang = (i / 12) * Math.PI * 2; const dist = 50 + Math.random() * 40;
+      s.style.setProperty('--x', Math.cos(ang) * dist + 'px'); s.style.setProperty('--y', Math.sin(ang) * dist + 'px');
+      document.body.appendChild(s); setTimeout(() => s.remove(), 950);
     }
+  }
 
-    var list = document.getElementById("list");
-    list.innerHTML = "";
-    if (foods.length === 0) {
-      list.innerHTML = "<div class=\"empty\">Пока ничего не добавлено</div>";
-      return;
+  function makeSnow() {
+    const box = document.getElementById('snow');
+    if (!SETTINGS.snow) { box.innerHTML = ''; return; }
+    let html = '';
+    for (let i = 0; i < 14; i++) {
+      const size = 10 + Math.random() * 10;
+      html += '<span class="flake" style="left:' + (Math.random() * 100).toFixed(1) + '%;font-size:' + size.toFixed(0) + 'px;opacity:' + (0.55 + Math.random() * 0.4).toFixed(2) +
+        ';animation-duration:' + (9 + Math.random() * 9).toFixed(1) + 's;animation-delay:-' + (Math.random() * 15).toFixed(1) + 's;--dx:' + (Math.random() * 60 - 30).toFixed(0) + 'px">❄</span>';
     }
-    foods.forEach(function (f, i) {
-      var row = document.createElement("div");
-      row.className = "item";
+    box.innerHTML = html;
+  }
 
-      var name = document.createElement("span");
-      name.textContent = f.name;
+  // ---------- Состояние экрана ----------
+  let ui = { tab: 'home', sub: null, modal: null, weightMode: 'm', step: 0, ans: {}, photo: null };
+  if (!db.profile) ui.tab = 'onboarding';
+  else if (startPage === 'topup') ui.sub = 'topup';
+  else if (startPage === 'friends') ui.sub = 'friends';
 
-      var right = document.createElement("span");
-      right.style.display = "flex";
-      right.style.alignItems = "center";
-
-      var kcal = document.createElement("span");
-      kcal.className = "kcal";
-      kcal.textContent = f.kcal + " ккал";
-
-      var del = document.createElement("button");
-      del.className = "del";
-      del.textContent = "✕";
-      del.onclick = function () {
-        foods.splice(i, 1);
-        saveData(todayKey(), foods);
-        drawToday();
-      };
-
-      right.appendChild(kcal);
-      right.appendChild(del);
-      row.appendChild(name);
-      row.appendChild(right);
-      list.appendChild(row);
+  // ---------- Связь с сервером ----------
+  let srv = null;     // что знает сервер: баланс, подписка, друзья
+  let busy = false;
+  async function api(path, body) {
+    if (!tg || !tg.initData) throw new Error('Открой мини-апп из Telegram, чтобы это работало.');
+    let r;
+    try {
+      r = await fetch(SETTINGS.api + '/api/' + path, { method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Init-Data': tg.initData }, body: JSON.stringify(body || {}) });
+    } catch (e) { throw new Error('Нет связи с сервером. Проверь интернет и попробуй ещё раз.'); }
+    let data = {};
+    try { data = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(data.error || 'Сервер не отвечает. Попробуй позже.');
+    return data;
+  }
+  function serverData() { return { profile: db.profile, answers: db.answers || {}, avatar: db.avatar, petName: db.petName || null }; }
+  let pushTimer = null;
+  function pushProfile() {
+    if (!db.profile || !tg || !tg.initData) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => api('profile', { data: serverData() }).catch(() => {}), 800);
+  }
+  async function refresh() {
+    try {
+      srv = await api('me');
+      const sp = srv.profile;
+      if (sp && sp.profile && !db.profile) {
+        db.profile = sp.profile; db.answers = sp.answers || {};
+        if (sp.avatar) db.avatar = sp.avatar;
+        if (sp.petName) db.petName = sp.petName;
+        save();
+        if (ui.tab === 'onboarding') ui.tab = 'home';
+      } else if (db.profile && !sp) pushProfile();
+      if (srv.settings && SETTINGS.snow !== srv.settings.snow) { SETTINGS.snow = srv.settings.snow; makeSnow(); }
+      render();
+    } catch (e) { /* нет связи — работаем с тем, что сохранено в телефоне */ }
+  }
+  async function run(fn) {
+    if (busy) return;
+    busy = true;
+    try { await fn(); } catch (e) { notify(e.message || 'Что-то пошло не так.'); } finally { busy = false; }
+  }
+  function pay(kind, amount) {
+    run(async () => {
+      const r = await api('invoice', { kind, amount });
+      if (tg && tg.openInvoice) {
+        tg.openInvoice(r.link, (status) => {
+          if (status === 'paid') { burst(null); setTimeout(refresh, 1500); }
+          else if (status === 'failed') notify('Оплата не прошла. Попробуй ещё раз.');
+        });
+      } else window.open(r.link, '_blank');
     });
   }
 
-  // ---------- Экран «Профиль» ----------
-  var sex = "f";
-  var sexButtons = document.querySelectorAll("#sex button");
-  function drawSex() {
-    sexButtons.forEach(function (b) { b.classList.toggle("on", b.dataset.v === sex); });
-  }
-  sexButtons.forEach(function (b) {
-    b.onclick = function () { sex = b.dataset.v; drawSex(); };
-  });
+  // ---------- Анкета: шаги ----------
+  // kind: hello / single / multi / number / date / mascot / loading / result
+  const STEPS = [
+    { id: 'hello', kind: 'hello' },
+    { id: 'goal', kind: 'single', q: 'Какая у тебя главная цель?', opts: GOALS.map((g) => [g[0], '', g[2]]) },
+    { id: 'm1', kind: 'mascot', title: 'Ты не один!', text: () => 'С такой же цели начинают тысячи людей. Я буду рядом каждый день и подскажу, что съесть и как не сорваться.' },
+    { id: 'gender', kind: 'single', q: 'Твой пол', sub: 'Нужен, чтобы точно посчитать норму калорий', opts: [['Женский', '', '👩'], ['Мужской', '', '👨']] },
+    { id: 'birth', kind: 'date', q: 'Когда твой день рождения?', sub: 'Возраст влияет на обмен веществ' },
+    { id: 'height', kind: 'number', q: 'Какой у тебя рост?', unit: 'см', min: 120, max: 230, ph: '170' },
+    { id: 'weight', kind: 'number', q: 'Сколько ты весишь сейчас?', unit: 'кг', min: 30, max: 250, ph: '70', dec: true },
+    { id: 'target', kind: 'number', q: 'Какой вес ты хочешь?', unit: 'кг', min: 30, max: 250, ph: '65', dec: true, skip: (a) => a.goal === 1 },
+    { id: 'activity', kind: 'single', q: 'Насколько ты активен?', opts: ACTIVITY.map((x, i) => [x[0], x[1], ['🪑', '🚶', '🏃', '🔥', '🏆'][i]]) },
+    { id: 'diet', kind: 'single', q: 'Как ты питаешься?', opts: DIETS },
+    { id: 'achieve', kind: 'multi', q: 'Чего ещё хочешь достичь?', sub: 'Можно выбрать несколько', opts: ACHIEVE.map((x) => [x[0], '', x[1]]) },
+    { id: 'blockers', kind: 'multi', q: 'Что мешает дойти до цели?', sub: 'Можно выбрать несколько', opts: BLOCKERS.map((x) => [x[0], '', x[1]]) },
+    { id: 'm2', kind: 'mascot', title: 'Понимаю тебя', text: () => 'Это мешает почти всем. Я подстрою план так, чтобы обойти именно твои трудности, а не просто дать список запретов.' },
+    { id: 'dishes', kind: 'single', q: 'Какие блюда чаще всего в твоём рационе?', opts: DISHES.map((x) => [x[0], '', x[1]]) },
+    { id: 'track', kind: 'single', q: 'Как удобнее отмечать еду?', opts: TRACK.map((x) => [x[0], '', x[1]]) },
+    { id: 'm3', kind: 'mascot', mood: 'wow', title: 'Отличный выбор!', text: () => 'Сфотографируй тарелку — и AI сам посчитает калории, белки, жиры и углеводы.', skip: (a) => a.track !== 0 },
+    { id: 'emotions', kind: 'multi', q: 'Бывает, что ты заедаешь эмоции?', sub: 'Можно выбрать несколько', opts: EMOTIONS.map((x) => [x[0], '', x[1]]), none: 3 },
+    { id: 'schedule', kind: 'single', q: 'Какой у тебя график работы?', opts: SCHEDULE.map((x) => [x[0], '', x[1]]) },
+    { id: 'wHard', kind: 'single', q: 'Сложнее держаться в выходные и праздники?', opts: [['Да', '', '🎉'], ['Нет', '', '👌']] },
+    { id: 'wMore', kind: 'single', q: 'Хочешь есть чуть больше в выходные?', sub: 'В будни норма станет немного меньше, а за неделю всё сойдётся', opts: [['Да', '', '😋'], ['Нет', '', '⚖️']], skip: (a) => a.wHard !== 0 },
+    { id: 'wDays', kind: 'single', q: 'В какие дни?', opts: WEEKEND_DAYS.map((x) => [x[0], '', '📅']), skip: (a) => a.wHard !== 0 || a.wMore !== 0 },
+    { id: 'loading', kind: 'loading' },
+    { id: 'result', kind: 'result' }
+  ];
+  const QUESTIONS = STEPS.filter((s) => ['single', 'multi', 'number', 'date'].includes(s.kind)).length;
 
-  // Формула Миффлина — Сан Жеора
-  function calcNorm(p) {
-    var base = 10 * p.weight + 6.25 * p.height - 5 * p.age + (p.sex === "m" ? 5 : -161);
-    return Math.round(base * p.activity * p.goal / 10) * 10;
+  function stepVisible(i) { const s = STEPS[i]; return !(s.skip && s.skip(ui.ans)); }
+  function nextStep(from, dir) {
+    let i = from + dir;
+    while (i > 0 && i < STEPS.length && !stepVisible(i)) i += dir;
+    return Math.max(0, Math.min(i, STEPS.length - 1));
+  }
+  function ageFrom(birth) {
+    if (!birth) return null;
+    const b = new Date(birth); const n = new Date();
+    let age = n.getFullYear() - b.getFullYear();
+    if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) age--;
+    return age;
+  }
+  function stepValid(s) {
+    const v = ui.ans[s.id];
+    if (s.kind === 'single') return v !== undefined;
+    if (s.kind === 'multi') return Array.isArray(v) && v.length > 0;
+    if (s.kind === 'number') return v !== undefined && v >= s.min && v <= s.max;
+    if (s.kind === 'date') { const a = ageFrom(v); return a !== null && a >= 10 && a <= 100; }
+    return true;
   }
 
-  document.getElementById("save-btn").onclick = function () {
-    var p = {
-      sex: sex,
-      age: Number(document.getElementById("age").value),
-      height: Number(document.getElementById("height").value),
-      weight: Number(document.getElementById("weight").value),
-      activity: Number(document.getElementById("activity").value),
-      goal: Number(document.getElementById("goal").value)
+  function buildProfile() {
+    const a = ui.ans;
+    const p = {
+      name: (tgUser && tgUser.first_name) || (db.profile && db.profile.name) || 'Друг',
+      gender: a.gender === 1 ? 'm' : 'f', birth: a.birth, age: ageFrom(a.birth), height: Math.round(a.height), weight: a.weight,
+      target: a.goal === 1 ? a.weight : (a.target || null), goal: a.goal, activity: a.activity, diet: a.diet,
+      achieve: a.achieve || [], blockers: a.blockers || [], dishes: a.dishes, track: a.track, emotions: a.emotions || [], schedule: a.schedule,
+      weekend: (a.wHard === 0 && a.wMore === 0 && a.wDays !== undefined) ? WEEKEND_DAYS[a.wDays][1] : []
     };
-    if (!p.age || !p.height || !p.weight) {
-      showMessage("Заполни возраст, рост и вес");
-      return;
-    }
-    p.norm = calcNorm(p);
-    profile = p;
-    saveData("profile", p);
-    vibrate();
-    drawProfile();
-    drawToday();
-    showMessage("Готово! Твоя норма: " + p.norm + " ккал в день");
-  };
-
-  function drawProfile() {
-    if (!profile) { drawSex(); return; }
-    sex = profile.sex;
-    drawSex();
-    document.getElementById("age").value = profile.age;
-    document.getElementById("height").value = profile.height;
-    document.getElementById("weight").value = profile.weight;
-    document.getElementById("activity").value = String(profile.activity);
-    document.getElementById("goal").value = String(profile.goal);
-    document.getElementById("result").classList.remove("hidden");
-    document.getElementById("norm-text").textContent = profile.norm;
+    p.norms = calcNorms(p);
+    return p;
   }
 
-  // ---------- Запуск ----------
-  loadData("profile", function (p) {
-    profile = p;
-    drawProfile();
-    loadData(todayKey(), function (f) {
-      foods = Array.isArray(f) ? f : [];
-      drawToday();
-      if (!profile) { openTab("profile"); }
-    });
+  function screenOnboarding() {
+    const s = STEPS[ui.step];
+    const qIndex = STEPS.slice(0, ui.step + 1).filter((x) => ['single', 'multi', 'number', 'date'].includes(x.kind)).length;
+    const top = '<div class="ob-top"><button class="iconbtn" data-a="ob-back" aria-label="Назад">' + back + '</button>' +
+      '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + QUESTIONS + '" aria-valuenow="' + qIndex + '"><div style="width:' + Math.round(qIndex / QUESTIONS * 100) + '%"></div></div></div>';
+    const foot = (label, ok) => '<div class="ob-foot"><button class="btn" data-a="ob-next"' + (ok ? '' : ' disabled') + '>' + label + '</button></div>';
+
+    if (s.kind === 'hello') {
+      return '<div class="screen stack center" style="padding-top:8vh">' +
+        '<div class="mascot halo">' + finik(170) + '</div>' +
+        '<h1 class="serif" style="font-size:34px;margin-top:10px">Привет! Я ' + esc(petName()) + '</h1>' +
+        '<p class="q-sub" style="font-size:17px;line-height:24px">Твой AI-нутрициолог. Ответь на 15 коротких вопросов — и я соберу план питания именно под тебя.</p>' +
+        '<p class="small muted" style="margin:0">Займёт около 2 минут</p>' +
+        foot('Начать', true) + '</div>';
+    }
+    if (s.kind === 'mascot') {
+      return '<div class="screen">' + top + '<div class="stack center" style="padding-top:4vh">' +
+        '<div class="mascot halo">' + finik(150, s.mood) + '</div>' +
+        '<h1 class="q" style="margin-top:14px">' + s.title + '</h1><p class="q-sub">' + s.text() + '</p></div>' + foot('Продолжить', true) + '</div>';
+    }
+    if (s.kind === 'loading') {
+      return '<div class="screen stack center" style="padding-top:14vh;gap:22px"><div class="spin" role="status" aria-label="Загрузка"></div>' +
+        '<h1 class="q">План почти готов…</h1><p class="q-sub" id="load-text">Считаю твою норму калорий</p></div>';
+    }
+    if (s.kind === 'result') return screenResult();
+
+    let body = '';
+    if (s.kind === 'single' || s.kind === 'multi') {
+      const cur = ui.ans[s.id];
+      body = '<div class="stack" style="gap:10px">' + s.opts.map((o, i) => {
+        const on = s.kind === 'single' ? cur === i : (Array.isArray(cur) && cur.includes(i));
+        return '<button class="choice' + (on ? ' on' : '') + '" data-a="ob-pick" data-v="' + i + '"><span class="em">' + o[2] + '</span><span>' + esc(o[0]) +
+          (o[1] ? '<span class="sub">' + esc(o[1]) + '</span>' : '') + '</span></button>';
+      }).join('') + '</div>';
+    } else if (s.kind === 'number') {
+      const v = ui.ans[s.id];
+      body = '<div class="card stack center" style="padding:28px 16px"><div class="bignum"><input class="field" id="ob-num" inputmode="' + (s.dec ? 'decimal' : 'numeric') + '" placeholder="' + s.ph + '" value="' + (v !== undefined ? fmt(v) : '') + '" aria-label="' + esc(s.q) + '">' +
+        '<b style="font-size:22px">' + s.unit + '</b></div><span class="small muted">от ' + s.min + ' до ' + s.max + ' ' + s.unit + '</span></div>';
+    } else if (s.kind === 'date') {
+      const max = todayKey();
+      body = '<div class="card stack center" style="padding:28px 16px"><input class="field" type="date" id="ob-date" min="1926-01-01" max="' + max + '" value="' + (ui.ans.birth || '2000-01-01') + '" style="height:64px;font-size:22px;text-align:center" aria-label="Дата рождения">' +
+        '<span class="small muted" id="ob-age">' + (ui.ans.birth ? 'Тебе ' + ageFrom(ui.ans.birth) + ' лет' : 'Выбери дату') + '</span></div>';
+    }
+    return '<div class="screen">' + top + '<h1 class="q">' + s.q + '</h1>' + (s.sub ? '<p class="q-sub">' + s.sub + '</p>' : '<div style="height:16px"></div>') + body +
+      foot('Далее', stepValid(s)) + '</div>';
+  }
+
+  function screenResult() {
+    const p = buildProfile(); const n = p.norms; const g = goalDate(p); const plan = weekPlan(p);
+    let head, chart = '';
+    if (g) {
+      head = 'Ты достигнешь веса <b style="color:var(--deep)">' + fmt(p.target) + ' кг</b> к <b style="color:var(--deep)">' + dfmt(g.date) + '</b>';
+      const down = p.target < p.weight;
+      const y1 = down ? 24 : 112, y2 = down ? 112 : 24;
+      chart = '<div class="card" style="padding:14px 10px 8px"><svg viewBox="0 0 320 150" style="width:100%;height:auto" role="img" aria-label="Путь к цели">' +
+        '<defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#C9A17C"/><stop offset="1" stop-color="#6E4428"/></linearGradient>' +
+        '<linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B08B6B" stop-opacity=".35"/><stop offset="1" stop-color="#B08B6B" stop-opacity="0"/></linearGradient></defs>' +
+        '<path d="M20 ' + y1 + ' C 110 ' + y1 + ', 170 ' + y2 + ', 300 ' + y2 + ' L300 130 L20 130 Z" fill="url(#rf)"/>' +
+        '<path d="M20 ' + y1 + ' C 110 ' + y1 + ', 170 ' + y2 + ', 300 ' + y2 + '" fill="none" stroke="url(#rg)" stroke-width="5" stroke-linecap="round"/>' +
+        '<circle cx="20" cy="' + y1 + '" r="7" fill="#FBF6EE" stroke="#B08B6B" stroke-width="4"/><circle cx="300" cy="' + y2 + '" r="9" fill="#6E4428" stroke="#FBF6EE" stroke-width="4"/>' +
+        '<text x="20" y="' + (y1 + (down ? -12 : 22)) + '" font-size="13" font-weight="700" fill="#75604F">' + fmt(p.weight) + ' кг</text>' +
+        '<text x="300" y="' + (y2 - 16) + '" font-size="13" font-weight="800" fill="#3B2A1E" text-anchor="end">' + fmt(p.target) + ' кг</text>' +
+        '<text x="20" y="146" font-size="11" fill="#75604F">Сегодня</text><text x="300" y="146" font-size="11" fill="#75604F" text-anchor="end">' + dfmt(g.date) + '</text></svg></div>';
+    } else if (p.age < 18 && p.target && p.target < p.weight) {
+      head = 'Начнём с полезных привычек — без жёстких сроков и голодания';
+    } else {
+      head = 'Держим вес <b style="color:var(--deep)">' + fmt(p.weight) + ' кг</b> и питаемся вкусно и с пользой';
+    }
+    const macro = (name, v, c) => '<div class="card stack center" style="gap:2px;padding:12px 6px"><b style="font-size:20px;color:' + c + '">' + v + ' г</b><span class="small muted">' + name + '</span></div>';
+    const wdNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+    const weekend = plan ? '<div class="card stack" style="gap:6px"><b>🎉 Выходные посытнее</b>' +
+      '<div class="between"><span class="muted">' + plan.days.map((d) => wdNames[d]).join(', ') + '</span><b>' + kfmt(plan.high) + ' ккал</b></div>' +
+      '<div class="between"><span class="muted">Остальные дни</span><b>' + kfmt(plan.low) + ' ккал</b></div></div>' : '';
+    return '<div class="screen stack">' +
+      '<div class="row" style="justify-content:center">' + '<div class="mascot" style="transform:scale(.8)">' + finik(90) + '</div></div>' +
+      '<h1 class="q" style="font-size:24px;line-height:31px">' + head + '</h1>' + chart +
+      '<div class="card dark glow stack center" style="gap:4px;padding:20px"><span class="small" style="color:#E3CFB6">Твоя норма в день</span>' +
+        '<span style="font-size:44px;font-weight:800;line-height:48px">' + kfmt(n.kcal) + '</span><span class="small" style="color:#E3CFB6">ккал</span></div>' +
+      '<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + macro('Белки', n.protein, '#6E4428') + macro('Жиры', n.fat, '#8A5A3C') + macro('Углеводы', n.carbs, '#B08B6B') + '</div>' +
+      weekend +
+      '<p class="small muted" style="text-align:center;margin:0 0 70px">Расчёт ориентировочный и не заменяет консультацию врача.</p>' +
+      '<div class="ob-foot"><button class="btn" data-a="ob-finish">Начать</button></div></div>';
+  }
+
+  // ---------- Основные экраны ----------
+  function screenHome() {
+    const p = db.profile; const n = p.norms; const t = totals(); const d = day();
+    const norm = normFor(new Date());
+    const left = Math.max(norm - t.kcal, 0);
+    const pct = Math.min(Math.round(t.kcal / norm * 100), 100);
+    const now = new Date(); const dow = (now.getDay() + 6) % 7;
+    const wd = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+    let days = '';
+    for (let i = 0; i < 7; i++) {
+      const dt = new Date(now); dt.setDate(now.getDate() - dow + i);
+      days += '<div class="day' + (i === dow ? ' on' : '') + '"><span class="small" style="opacity:.85">' + wd[i] + '</span><b style="font-size:17px">' + dt.getDate() + '</b></div>';
+    }
+    const glasses = Array.from({ length: 8 }, (_, i) => '<span style="flex:1;height:26px;border-radius:6px 6px 9px 9px;background:' + (i < Math.round(d.water / 250) ? 'linear-gradient(180deg,#C9A17C,#8A5A3C)' : 'var(--sand)') + '"></span>').join('');
+    const hour = now.getHours();
+    const hello = hour < 12 ? 'Доброе утро,' : hour < 18 ? 'Добрый день,' : 'Добрый вечер,';
+    const tip = left > 600 ? 'Осталось ' + left + ' ккал: добавь полноценный приём пищи с белком.'
+      : left > 0 ? 'Осталось ' + left + ' ккал: подойдёт лёгкий ужин или перекус.'
+      : 'Норма на сегодня набрана. Если голодно, выбирай овощи и белок.';
+    return '<div class="screen stack">' +
+      '<div class="between"><button class="row" data-a="tab" data-v="profile" style="border:none;background:none;padding:0;color:inherit;cursor:pointer;text-align:left">' + avatarSVG(48) +
+        '<div><div class="small muted">' + hello + '</div><div class="serif" style="font-size:22px;font-weight:700">' + esc(p.name) + '</div></div></button>' + balanceChip() + '</div>' +
+      '<div class="days">' + days + '</div>' +
+      '<div class="card stack glow" style="background:linear-gradient(150deg,rgba(240,224,203,.9),rgba(232,212,186,.85))"><div class="between"><b>Калории сегодня</b><button class="small" data-a="tab" data-v="food" style="border:none;background:none;font-weight:700;color:var(--deep);cursor:pointer">Подробнее</button></div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:end;text-align:center"><div><b style="font-size:18px">' + t.kcal + '</b><div class="small muted">съедено</div></div>' +
+        '<div><div style="font-size:46px;font-weight:800;line-height:50px">' + left + '</div><div class="small muted">ккал осталось</div></div>' +
+        '<div><b style="font-size:18px">' + norm + '</b><div class="small muted">норма</div></div></div>' +
+        '<div class="bar" style="height:10px;background:var(--card)"><div style="width:' + pct + '%"></div></div>' +
+        '<div class="between small muted"><span>Б ' + Math.round(t.protein) + '/' + n.protein + ' г</span><span>Ж ' + Math.round(t.fat) + '/' + n.fat + ' г</span><span>У ' + Math.round(t.carbs) + '/' + n.carbs + ' г</span></div></div>' +
+      '<div class="grid2">' +
+        '<button class="card dark stack" data-a="sub" data-v="weight" style="text-align:left;gap:6px;cursor:pointer;font:inherit">' +
+          '<span class="small" style="color:#E3CFB6;font-weight:600">Вес утром</span>' +
+          '<span class="big">' + (d.wMorning ? fmt(d.wMorning) + ' <span style="font-size:14px">кг</span>' : 'Отметить') + '</span>' +
+          '<span class="small" style="color:#E3CFB6">' + (p.target && p.target !== p.weight ? 'Цель ' + fmt(p.target) + ' кг' : 'Взвешивание натощак') + '</span></button>' +
+        '<div class="card stack" style="gap:8px"><span class="label">Вода</span><span class="big" style="font-size:24px">' + fmt(+(d.water / 1000).toFixed(2)) + ' <span class="small muted">/ 2 л</span></span>' +
+          '<div class="row" style="gap:4px">' + glasses + '</div><button class="btn soft" data-a="water" style="height:36px;font-size:13px">+ 250 мл</button></div>' +
+        '<div class="card stack" style="background:linear-gradient(150deg,#C49C78,#B08B6B);color:#2A1D14;gap:6px"><b class="small">Сон</b><span style="font-size:20px;font-weight:800">Скоро</span><span class="small">контроль сна в PRO</span></div>' +
+        '<div class="card stack" style="gap:6px"><span class="label">Питание</span><span style="font-size:16px;font-weight:800">' + esc(DIETS[p.diet || 0][0]) + '</span><span class="small muted">' + esc(GOALS[p.goal][0]) + '</span></div>' +
+      '</div>' +
+      '<div class="card row" style="gap:14px"><div style="flex:none">' + finik(54) + '</div><div class="stack" style="gap:4px"><b>' + esc(petName()) + ' советует</b><span style="font-size:14px;line-height:20px">' + tip + '</span></div></div>' +
+      '<div class="card between" style="background:linear-gradient(140deg,#7A4E30,#5A3622);color:var(--card)"><div><div class="small" style="color:#E3CFB6">Реклама · предложения партнёров</div><div style="font-size:22px;font-weight:800">СКИДКА 50%</div><div class="small" style="color:#F1E2D0">на выбранные товары</div></div>' +
+        '<button class="btn soft" data-a="soon" style="height:44px">Смотреть</button></div>' +
+    '</div>';
+  }
+
+  function screenWeight() {
+    const d = day(); const m = ui.weightMode === 'm';
+    const keys = Object.keys(db.days).sort().slice(-14);
+    const pts = keys.filter((k) => db.days[k].wMorning).map((k) => db.days[k].wMorning);
+    let chart = '<p class="small muted" style="margin:0">График появится, когда будет хотя бы 2 утренних отметки.</p>';
+    if (pts.length >= 2) {
+      const min = Math.min(...pts) - 0.3, max = Math.max(...pts) + 0.3;
+      const xy = pts.map((v, i) => (10 + i * (300 / (pts.length - 1))).toFixed(1) + ',' + (10 + (max - v) / (max - min) * 100).toFixed(1)).join(' ');
+      chart = '<svg viewBox="0 0 320 120" style="width:100%;height:120px" role="img" aria-label="График утреннего веса"><polyline points="' + xy + '" fill="none" stroke="#6E4428" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+    const rows = keys.slice().reverse().filter((k) => db.days[k].wMorning || db.days[k].wEvening).slice(0, 7).map((k) =>
+      '<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + k.slice(8) + '.' + k.slice(5, 7) + '</span><span>утро <b>' + (db.days[k].wMorning ? fmt(db.days[k].wMorning) : '—') + '</b></span><span>вечер <b>' + (db.days[k].wEvening ? fmt(db.days[k].wEvening) : '—') + '</b></span></div>').join('');
+    return '<div class="screen stack">' + header('Мой вес') +
+      '<div class="grid2"><div class="card dark"><div class="small" style="color:#E3CFB6">Утро натощак</div><div class="big">' + (d.wMorning ? fmt(d.wMorning) : '—') + '</div></div>' +
+        '<div class="card"><div class="label">Вечер</div><div class="big">' + (d.wEvening ? fmt(d.wEvening) : '—') + '</div></div></div>' +
+      '<div class="card stack"><div class="seg" style="grid-template-columns:1fr 1fr;background:var(--bg)">' +
+        '<button class="' + (m ? 'on' : '') + '" data-a="wmode" data-v="m">Утро натощак</button><button class="' + (!m ? 'on' : '') + '" data-a="wmode" data-v="e">Вечер</button></div>' +
+        '<div class="row"><input class="field" id="w-in" inputmode="decimal" placeholder="Вес, кг" aria-label="Вес, кг" value="' + ((m ? d.wMorning : d.wEvening) ? fmt(m ? d.wMorning : d.wEvening) : '') + '">' +
+        '<button class="btn" data-a="w-save">Сохранить</button></div></div>' +
+      '<div class="card stack"><b>Утренний вес</b>' + chart + '</div>' +
+      (rows ? '<div class="card"><b>История</b>' + rows + '</div>' : '') +
+    '</div>';
+  }
+
+  function screenFood() {
+    const n = db.profile.norms; const t = totals(); const d = day(); const norm = normFor(new Date());
+    const pct = Math.min(Math.round(t.kcal / norm * 100), 100);
+    const dash = (415 * pct / 100).toFixed(0);
+    const macro = (name, v, max, color) => '<div class="stack" style="gap:4px"><div class="between small"><span class="muted">' + name + '</span><b>' + Math.round(v) + ' / ' + max + ' г</b></div><div class="bar"><div style="width:' + Math.min(v / max * 100, 100) + '%;background:' + color + '"></div></div></div>';
+    const meals = d.meals.map((m, i) => '<div class="item"><span style="width:44px;height:44px;border-radius:16px;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">' + m.time + '</span>' +
+      '<div style="flex:1;min-width:0"><b>' + esc(m.name) + '</b><div class="small muted">Б ' + m.protein + ' · Ж ' + m.fat + ' · У ' + m.carbs + '</div></div><b style="color:var(--deep)">' + m.kcal + ' ккал</b>' +
+      '<button class="iconbtn" data-a="meal-del" data-v="' + i + '" aria-label="Удалить" style="width:36px;height:36px">×</button></div>').join('');
+    const photo = ui.photo
+      ? '<div class="scan"><img src="' + ui.photo + '" alt="Фото еды"><div class="scanline"></div></div>' +
+        '<p class="small muted" style="margin:0">Скоро AI будет сам находить блюдо на фото и считать калории, белки, жиры и углеводы. Пока впиши данные ниже.</p>' +
+        '<button class="btn soft" data-a="photo-clear" style="height:40px;font-size:13px">Убрать фото</button>'
+      : '<div class="grid2"><button class="btn" data-a="cam">📷 Сфотографировать</button><button class="btn soft" data-a="gal">🖼 Из галереи</button></div>';
+    return '<div class="screen stack">' +
+      '<div class="between"><h1 class="serif" style="font-size:28px">Питание</h1>' + balanceChip() + '</div>' +
+      '<div class="card stack"><div><b style="font-size:24px">' + t.kcal + '</b> <span class="muted">/ ' + norm + ' ккал</span></div>' +
+        '<div class="row" style="gap:18px"><div style="position:relative;width:120px;height:120px;flex:none"><svg width="120" height="120" viewBox="0 0 160 160"><defs><linearGradient id="ring" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#D9B48C"/><stop offset="1" stop-color="#6E4428"/></linearGradient></defs><circle cx="80" cy="80" r="66" fill="none" stroke="#EADBC8" stroke-width="16"/><circle cx="80" cy="80" r="66" fill="none" stroke="url(#ring)" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + dash + ' 415" transform="rotate(-90 80 80)" style="filter:drop-shadow(0 0 6px rgba(176,139,107,.7))"/></svg>' +
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><b style="font-size:26px">' + pct + '%</b><span class="small muted">от нормы</span></div></div>' +
+        '<div class="stack" style="flex:1">' + macro('Белки', t.protein, n.protein, '#8A5A3C') + macro('Жиры', t.fat, n.fat, '#B08B6B') + macro('Углеводы', t.carbs, n.carbs, '#D3B48F') + '</div></div></div>' +
+      '<div class="card stack glow"><b>Фото еды</b>' + photo + '</div>' +
+      '<div class="card stack"><b>Добавить еду</b>' +
+        '<input class="field" id="m-name" placeholder="Что съел(а)? Например: омлет" aria-label="Название блюда">' +
+        '<div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">' +
+        '<input class="field" id="m-kcal" inputmode="numeric" placeholder="ккал" aria-label="Калории">' +
+        '<input class="field" id="m-p" inputmode="numeric" placeholder="Б, г" aria-label="Белки">' +
+        '<input class="field" id="m-f" inputmode="numeric" placeholder="Ж, г" aria-label="Жиры">' +
+        '<input class="field" id="m-c" inputmode="numeric" placeholder="У, г" aria-label="Углеводы"></div>' +
+        '<button class="btn" data-a="meal-add">Добавить</button></div>' +
+      '<h2 class="serif" style="font-size:20px">Приёмы пищи</h2>' +
+      (meals || '<p class="muted" style="margin:0">Пока пусто. Добавь первое блюдо.</p>') +
+    '</div>';
+  }
+
+  function screenAI() {
+    const msgs = db.chat.length ? db.chat : [{ me: false, text: 'Привет, ' + db.profile.name + '! Я ' + petName() + ', твой AI-нутрициолог. Скоро я смогу считать калории по фото, составлять рацион и помнить наши разговоры. Сейчас я ещё учусь.' }];
+    return '<div class="screen stack" style="min-height:70vh">' +
+      '<div class="between"><div class="row">' + finik(40) + '<h1 class="serif" style="font-size:24px">AI-нутрициолог</h1></div>' + balanceChip() + '</div>' +
+      '<div class="stack" style="flex:1">' + msgs.map((m) => '<div class="bubble ' + (m.me ? 'me' : 'ai') + '">' + esc(m.text) + '</div>').join('') + '</div>' +
+      '<div class="row card" style="padding:6px;border-radius:28px"><input class="field" id="chat-in" placeholder="Спроси про еду, сон или режим…" aria-label="Сообщение" style="border:none;background:transparent;box-shadow:none">' +
+      '<button class="iconbtn" data-a="chat-send" aria-label="Отправить" style="background:var(--choco);color:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>' +
+    '</div>';
+  }
+
+  function screenProfile() {
+    const p = db.profile; const n = p.norms;
+    const link = (act, v, title, icon) => '<button class="card between" data-a="' + act + '"' + (v ? ' data-v="' + v + '"' : '') + ' style="cursor:pointer;font:inherit;color:inherit;text-align:left"><span class="row"><span style="font-size:20px">' + icon + '</span><b>' + title + '</b></span><span>›</span></button>';
+    return '<div class="screen stack">' +
+      '<div class="between"><h1 class="serif" style="font-size:28px">Профиль</h1>' + balanceChip() + '</div>' +
+      '<div class="card stack center" style="gap:8px">' + avatarSVG(120) +
+        '<div class="serif" style="font-size:24px;font-weight:700">' + esc(p.name) + '</div>' +
+        '<div class="muted">' + (p.gender === 'm' ? 'Мужчина' : 'Женщина') + ' · ' + p.age + ' лет · ' + p.height + ' см · ' + fmt(p.weight) + ' кг</div>' +
+        '<span class="small" style="padding:5px 12px;border-radius:12px;background:var(--sand);font-weight:700;color:var(--deep)">' + esc(DIETS[p.diet || 0][0]) + '</span>' +
+        '<button class="btn soft" data-a="sub" data-v="avatar" style="height:46px">Изменить аватар</button></div>' +
+      '<div class="grid2"><div class="card" style="background:linear-gradient(150deg,#C49C78,#B08B6B);color:#2A1D14"><b class="small">Цель</b><div style="font-size:17px;font-weight:800">' + esc(GOALS[p.goal][0]) + '</div><div class="small">' + (p.target && p.target !== p.weight ? 'до ' + fmt(p.target) + ' кг' : '') + '</div></div>' +
+        '<div class="card"><span class="label">Норма в день</span><div style="font-size:18px;font-weight:800">' + kfmt(n.kcal) + ' ккал</div><div class="small muted">Б ' + n.protein + ' · Ж ' + n.fat + ' · У ' + n.carbs + '</div></div></div>' +
+      '<button class="card dark between glow" data-a="sub" data-v="plans" style="cursor:pointer;font:inherit"><b>Тарифы BASIC и PRO</b><span>›</span></button>' +
+      link('sub', 'friends', 'Пригласить друга', '🤝') +
+      link('pet', '', 'Имя талисмана: ' + esc(petName()), '🐾') +
+      link('promo', '', 'Ввести промокод', '🎟') +
+      link('news', '', 'Новости', '📰') +
+      '<button class="btn soft full" data-a="edit-profile">Пройти анкету заново</button>' +
+      '<p class="small muted" style="text-align:center;margin:0">Все расчёты ориентировочные и не являются медицинской рекомендацией.</p>' +
+    '</div>';
+  }
+
+  function screenAvatar() {
+    const a = db.avatar; const f = db.profile.gender !== 'm';
+    const styles = (f ? ['Длинные', 'Каре'] : ['Короткая', 'Ёжик']).map((s, i) => '<button class="opt' + (a.style === i ? ' on' : '') + '" data-a="av" data-k="style" data-v="' + i + '">' + s + '</button>').join('');
+    const sw = (key, list, radius) => list.map((c, i) => '<button class="sw' + (a[key] === i ? ' on' : '') + '" data-a="av" data-k="' + key + '" data-v="' + i + '" aria-label="Вариант ' + (i + 1) + '" style="background:' + c + (radius ? ';border-radius:14px' : '') + '"></button>').join('');
+    return '<div class="screen stack">' +
+      '<div class="row"><button class="iconbtn" data-a="sub" data-v="" aria-label="Назад">' + back + '</button><h1 class="serif" style="font-size:26px">Твой аватар</h1></div>' +
+      '<div class="card stack center glow">' + avatarSVG(170) + '<span class="small muted">Пол аватара берётся из профиля: ' + (f ? 'женский' : 'мужской') + '</span></div>' +
+      '<div class="card stack"><b>Причёска</b><div class="row">' + styles + '</div>' +
+        '<b>Цвет волос</b><div class="row">' + sw('hair', HAIR) + '</div>' +
+        '<b>Тон кожи</b><div class="row">' + sw('skin', SKIN) + '</div>' +
+        '<b>Одежда</b><div class="row">' + sw('outfit', OUTFIT, true) + '</div></div>' +
+      '<button class="btn full" data-a="sub" data-v="">Сохранить аватар</button></div>';
+  }
+
+  function screenPlans() {
+    const sub = srv && srv.sub && srv.sub.tier ? srv.sub : null;
+    const bal = srv ? srv.balance : 0;
+    const plan = (key, title, oldP, price, items, main) => '<div class="card stack' + (main ? ' glow' : '') + '"' + (main ? ' style="border:2px solid var(--brown)"' : '') + '>' +
+      '<div class="between"><h2 class="serif" style="font-size:22px">' + title + '</h2><span class="small" style="padding:4px 10px;border-radius:10px;background:var(--sand);font-weight:700;color:var(--deep)">−50%</span></div>' +
+      '<div class="row" style="align-items:baseline"><s class="muted">' + oldP + ' ⭐</s><span class="big">' + price + ' ⭐</span><span class="small muted">в месяц</span></div>' +
+      items.map((i) => '<div class="small" style="font-size:14px">✓ ' + i + '</div>').join('') +
+      '<button class="btn' + (main ? '' : ' soft') + ' full" data-a="pay" data-v="' + key + '">Оплатить ' + price + ' ⭐</button>' +
+      (bal >= price ? '<button class="btn soft full" data-a="buy-bal" data-v="' + key + '" style="height:44px">Оплатить с баланса (' + bal + ' ⭐)</button>' : '') + '</div>';
+    const current = sub ? '<div class="card dark glow stack center" style="gap:4px"><span class="small" style="color:#E3CFB6">Твоя подписка</span><b style="font-size:22px">' + sub.tier + ' до ' + esc(sub.until_text) + '</b><span class="small" style="color:#E3CFB6">Новая оплата продлит её</span></div>' : '';
+    const upgrade = srv && srv.can_upgrade ? '<div class="card stack"><b>Перейти на PRO за 50 ⭐</b><span class="small muted">PRO до конца оплаченного месяца BASIC</span><div class="grid2"><button class="btn" data-a="pay" data-v="upgrade">Оплатить 50 ⭐</button>' +
+      (bal >= 50 ? '<button class="btn soft" data-a="buy-bal" data-v="upgrade">С баланса</button>' : '') + '</div></div>' : '';
+    const trial = srv && !srv.trial_used ? '<div class="card stack" style="background:linear-gradient(150deg,#F3E2CC,#E7CFAF)"><b>🎁 3 дня PRO бесплатно</b><span class="small muted">Подпишись на наш канал новостей и нажми «Получить»</span>' +
+      '<div class="grid2"><button class="btn soft" data-a="news">Канал</button><button class="btn" data-a="trial">Получить</button></div></div>' : '';
+    return '<div class="screen stack">' + header('Тарифы') + current + trial + upgrade +
+      plan('basic', 'BASIC', 200, 100, ['Профиль, норма калорий и БЖУ', 'Дневник и история питания', 'Фото еды: ограниченное число в месяц', 'Вес утром натощак и вечером', 'Персональные рационы', 'Чат с AI о питании'], false) +
+      plan('pro', 'PRO', 300, 150, ['Всё из BASIC', 'Больше фото еды в месяц', 'Тренировки и их анализ', 'Распорядок дня и контроль сна', 'Цели и отслеживание прогресса', 'Расширенная аналитика и советы AI'], true) +
+      '<p class="small muted" style="text-align:center;margin:0">Оплата звёздами Telegram. Возврата за купленную подписку нет.</p></div>';
+  }
+
+  function screenBalance() {
+    const bal = srv ? srv.balance : 0; const wd = srv ? srv.withdrawable : 0;
+    const pending = srv && srv.pending_withdrawal ? '<div class="card small">⏳ Заявка на вывод ' + srv.pending_withdrawal.amount + ' ⭐ на @' + esc(srv.pending_withdrawal.to_username) + ' проверяется. Обычно до 24 часов.</div>' : '';
+    return '<div class="screen stack">' + header('Баланс') +
+      '<div class="card dark glow stack center" style="padding:26px 16px;gap:4px"><span class="small" style="color:#E3CFB6">На балансе</span>' +
+        '<span style="font-size:46px;font-weight:800;line-height:52px">' + bal + ' ⭐</span>' +
+        '<span class="small" style="color:#E3CFB6">Можно вывести: ' + wd + ' ⭐</span></div>' + pending +
+      '<div class="grid2"><button class="btn" data-a="sub" data-v="topup">Пополнить</button><button class="btn soft" data-a="withdraw">Вывести</button></div>' +
+      '<p class="small muted" style="margin:0">Выводить можно звёзды за друзей и из промокодов. Пополненные звёзды идут на оплату подписки.</p>' +
+      '<button class="card between" data-a="sub" data-v="friends" style="cursor:pointer;font:inherit;color:inherit"><span class="row"><span style="font-size:20px">🤝</span><span style="text-align:left"><b>Пригласить друга</b><div class="small muted">50% с каждой его покупки — сразу на баланс</div></span></span><span>›</span></button>' +
+    '</div>';
+  }
+
+  function modalWithdraw() {
+    const wd = srv ? srv.withdrawable : 0; const min = srv ? srv.min_withdraw : 50;
+    return '<div class="modal-bg" data-a="modal-close"><div class="modal stack" data-stop="1" role="dialog" aria-label="Вывод звёзд">' +
+      '<div class="between"><h2 class="serif" style="font-size:24px">Вывод звёзд</h2><button class="iconbtn" data-a="modal-close" aria-label="Закрыть">×</button></div>' +
+      '<p class="muted" style="margin:0">Доступно: <b>' + wd + ' ⭐</b>. Минимум — ' + min + ' ⭐.</p>' +
+      '<input class="field" id="wd-amount" inputmode="numeric" placeholder="Сколько звёзд" aria-label="Сумма">' +
+      '<input class="field" id="wd-to" placeholder="Кому: @юзернейм" autocomplete="off" autocapitalize="off" aria-label="Юзернейм получателя">' +
+      '<button class="btn full" data-a="wd-go">Вывести</button></div></div>';
+  }
+
+  function screenTopup() {
+    const amounts = [50, 100, 150, 300, 500, 1000];
+    const sel = ui.topup || 150;
+    return '<div class="screen stack">' + header('Пополнить') +
+      '<p class="muted" style="margin:0">Звёзды на балансе можно потратить на подписку.</p>' +
+      '<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">' + amounts.map((a) =>
+        '<button class="choice' + (sel === a ? ' on' : '') + '" data-a="topup-pick" data-v="' + a + '" style="justify-content:center;min-height:64px;padding:8px">' + a + ' ⭐</button>').join('') + '</div>' +
+      '<button class="btn full" data-a="pay-topup">Пополнить на ' + sel + ' ⭐</button>' +
+      '<p class="small muted" style="text-align:center;margin:0">Оплата звёздами Telegram. Возврата нет.</p></div>';
+  }
+
+  function screenFriends() {
+    const id = tgUser ? tgUser.id : '0';
+    const link = 'https://t.me/' + SETTINGS.botName + '?start=ref_' + id;
+    const friends = (srv && srv.friends) || [];
+    const STATUS = ['👋 Зашёл в бота', '📝 Прошёл анкету', '✅ Купил подписку'];
+    const list = friends.length ? friends.map((f) => '<div class="item"><div style="flex:1"><b>' + esc(f.name) + '</b><div class="small muted">' + esc(f.date) + '</div></div><span class="small" style="font-weight:700">' + STATUS[f.status] + (f.bonus ? ' +' + f.bonus + ' ⭐' : '') + '</span></div>').join('')
+      : '<div class="card stack center" style="gap:6px"><div>' + finik(70) + '</div><b>Пока никто не перешёл</b><span class="small muted">Отправь ссылку друзьям — здесь будет видно, кто зашёл в бота, кто прошёл анкету и кто купил подписку.</span></div>';
+    const bought = friends.filter((f) => f.status === 2).length;
+    const earned = friends.reduce((s, f) => s + (f.bonus || 0), 0);
+    const stat = (v, l) => '<div class="card stack center" style="gap:2px;padding:12px 6px"><b style="font-size:22px">' + v + '</b><span class="small muted">' + l + '</span></div>';
+    return '<div class="screen stack">' + header('Друзья') +
+      '<div class="card dark glow stack"><b style="font-size:18px">50% с каждой покупки друга</b><span class="small" style="color:#E3CFB6">Друг купил PRO — тебе сразу 75 ⭐, BASIC — 50 ⭐</span>' +
+        '<div class="row" style="background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px"><span class="small" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(link) + '</span></div>' +
+        '<div class="grid2"><button class="btn soft" data-a="ref-copy" data-v="' + esc(link) + '">Скопировать</button><button class="btn" data-a="ref-share" data-v="' + esc(link) + '">Поделиться</button></div></div>' +
+      '<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + stat(friends.length, 'перешли') + stat(bought, 'купили') + stat(earned + ' ⭐', 'заработано') + '</div>' +
+      '<h2 class="serif" style="font-size:20px">Твои друзья</h2>' + list + '</div>';
+  }
+
+  function modalPromo() {
+    return '<div class="modal-bg" data-a="modal-close"><div class="modal stack" data-stop="1" role="dialog" aria-label="Промокод">' +
+      '<div class="between"><h2 class="serif" style="font-size:24px">Промокод</h2><button class="iconbtn" data-a="modal-close" aria-label="Закрыть">×</button></div>' +
+      '<p class="muted" style="margin:0">Промокод может дать звёзды на баланс или дни подписки. Если подписка уже есть, дни добавятся к ней.</p>' +
+      '<input class="field" id="promo-in" placeholder="Например: NEWYEAR" autocomplete="off" autocapitalize="characters" maxlength="24" aria-label="Промокод" style="text-transform:uppercase;letter-spacing:1px">' +
+      '<button class="btn full" data-a="promo-go">Активировать</button></div></div>';
+  }
+
+  function modalPet() {
+    return '<div class="modal-bg" data-a="modal-close"><div class="modal stack" data-stop="1" role="dialog" aria-label="Имя талисмана">' +
+      '<div class="between"><h2 class="serif" style="font-size:24px">Имя талисмана</h2><button class="iconbtn" data-a="modal-close" aria-label="Закрыть">×</button></div>' +
+      '<div class="row" style="justify-content:center">' + finik(110) + '</div>' +
+      '<p class="muted" style="margin:0;text-align:center">Придумай любое имя — так он и будет себя называть.</p>' +
+      '<input class="field" id="pet-in" maxlength="20" autocomplete="off" value="' + esc(petName()) + '" aria-label="Имя талисмана">' +
+      '<div class="grid2"><button class="btn soft" data-a="pet-reset">Сбросить</button><button class="btn" data-a="pet-save">Сохранить</button></div></div></div>';
+  }
+
+  // ---------- Отрисовка ----------
+  const NAV = [
+    ['home', 'Главная', '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+    ['food', 'Питание', '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 3c-2 1-3 4-3 7h3v11"/>'],
+    ['ai', 'AI', '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'],
+    ['profile', 'Профиль', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>']
+  ];
+
+  let loadTimer = null;
+  function render() {
+    finikId = 0;
+    const app = document.getElementById('app');
+    const nav = document.getElementById('nav');
+    let html;
+    if (ui.tab === 'onboarding') html = screenOnboarding();
+    else if (ui.sub === 'weight') html = screenWeight();
+    else if (ui.sub === 'avatar') html = screenAvatar();
+    else if (ui.sub === 'plans') html = screenPlans();
+    else if (ui.sub === 'balance') html = screenBalance();
+    else if (ui.sub === 'topup') html = screenTopup();
+    else if (ui.sub === 'friends') html = screenFriends();
+    else if (ui.tab === 'food') html = screenFood();
+    else if (ui.tab === 'ai') html = screenAI();
+    else if (ui.tab === 'profile') html = screenProfile();
+    else html = screenHome();
+    if (ui.modal === 'promo') html += modalPromo();
+    if (ui.modal === 'pet') html += modalPet();
+    if (ui.modal === 'withdraw') html += modalWithdraw();
+    app.innerHTML = html;
+    nav.classList.toggle('hidden', ui.tab === 'onboarding');
+    nav.innerHTML = NAV.map(([key, label, icon]) => '<button class="' + (ui.tab === key ? 'on' : '') + '" data-a="tab" data-v="' + key + '" aria-label="' + label + '">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + icon + '</svg>' + (ui.tab === key ? label : '') + '</button>').join('');
+
+    clearTimeout(loadTimer);
+    if (ui.tab === 'onboarding' && STEPS[ui.step].kind === 'loading') {
+      const texts = ['Считаю твою норму калорий', 'Подбираю белки, жиры и углеводы', 'Учитываю твои привычки', 'Готово!'];
+      let i = 0;
+      const tick = () => {
+        const el = document.getElementById('load-text');
+        if (!el) return;
+        i++;
+        if (i < texts.length) { el.textContent = texts[i]; loadTimer = setTimeout(tick, 650); }
+        else { ui.step = nextStep(ui.step, 1); render(); }
+      };
+      loadTimer = setTimeout(tick, 650);
+    }
+  }
+
+  // ---------- Действия ----------
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+
+  // Поля ввода в анкете: проверяем на лету и включаем кнопку «Далее»
+  document.addEventListener('input', (e) => {
+    if (ui.tab !== 'onboarding') return;
+    const s = STEPS[ui.step];
+    if (e.target.id === 'ob-num') { const v = num(e.target.value); if (v === null) delete ui.ans[s.id]; else ui.ans[s.id] = s.dec ? Math.round(v * 10) / 10 : Math.round(v); }
+    if (e.target.id === 'ob-date') { ui.ans.birth = e.target.value; const a = ageFrom(e.target.value); const el = document.getElementById('ob-age'); if (el) el.textContent = a !== null ? 'Тебе ' + a + ' лет' : 'Выбери дату'; }
+    const btn = document.querySelector('[data-a="ob-next"]');
+    if (btn) btn.disabled = !stepValid(s);
   });
+
+  // Фото с камеры или из галереи: уменьшаем, чтобы не тормозило
+  function onPhoto(e) {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file || !/^image\//.test(file.type)) return;
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      ui.photo = c.toDataURL('image/jpeg', 0.82);
+      URL.revokeObjectURL(url); render();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); notify('Не получилось открыть фото. Попробуй другое.'); };
+    img.src = url;
+  }
+  document.getElementById('cam').addEventListener('change', onPhoto);
+  document.getElementById('gal').addEventListener('change', onPhoto);
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-a]');
+    if (!el) return;
+    if (el.dataset.a === 'modal-close' && e.target.closest('[data-stop]') && !e.target.closest('button[data-a="modal-close"]')) return;
+    const a = el.dataset.a, v = el.dataset.v, k = el.dataset.k;
+    if (a === 'tab') { ui.tab = v; ui.sub = null; }
+    else if (a === 'sub') { ui.sub = v || null; }
+    else if (a === 'ob-pick') {
+      const s = STEPS[ui.step]; const i = Number(v);
+      if (s.kind === 'single') ui.ans[s.id] = i;
+      else {
+        let cur = Array.isArray(ui.ans[s.id]) ? ui.ans[s.id].slice() : [];
+        if (s.none !== undefined && i === s.none) cur = cur.includes(i) ? [] : [i];
+        else { cur = cur.filter((x) => x !== s.none); cur = cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat(i); }
+        ui.ans[s.id] = cur;
+      }
+      haptic();
+    }
+    else if (a === 'ob-next') {
+      const s = STEPS[ui.step];
+      if (s.kind === 'date' && !ui.ans.birth) ui.ans.birth = val('ob-date');
+      if (!stepValid(s)) return;
+      if (s.id === 'weight' && ui.ans.goal === 1) ui.ans.target = ui.ans.weight;
+      ui.step = nextStep(ui.step, 1);
+    }
+    else if (a === 'ob-back') {
+      if (db.profile && nextStep(ui.step, -1) === 0) { ui.tab = 'profile'; ui.step = 0; }
+      else ui.step = nextStep(ui.step, -1);
+      if (STEPS[ui.step].kind === 'loading') ui.step = nextStep(ui.step, -1);
+    }
+    else if (a === 'ob-finish') {
+      const firstTime = !db.profile;
+      db.profile = buildProfile(); db.answers = ui.ans; save(); pushProfile();
+      ui.tab = 'home'; ui.sub = firstTime ? 'avatar' : null;
+      render(); window.scrollTo(0, 0); burst(null);
+      if (firstTime) notify('Готово! Теперь создай свой аватар — он будет встречать тебя на главной.');
+      return;
+    }
+    else if (a === 'edit-profile') {
+      ui.ans = Object.assign({}, db.answers || {});
+      ui.tab = 'onboarding'; ui.step = nextStep(0, 1); ui.sub = null;
+    }
+    else if (a === 'av') { db.avatar[k] = Number(v); save(); pushProfile(); }
+    else if (a === 'water') {
+      const d = day(); const before = d.water; d.water = Math.min(d.water + 250, 5000); save();
+      if (before < 2000 && d.water >= 2000) { render(); burst(document.querySelector('[data-a="water"]')); notify('Норма воды выполнена! 💧'); return; }
+    }
+    else if (a === 'wmode') { ui.weightMode = v; }
+    else if (a === 'w-save') {
+      const w = num(val('w-in'));
+      if (!w || w < 30 || w > 250) return notify('Укажи вес от 30 до 250 кг.');
+      const d = day();
+      if (ui.weightMode === 'm') d.wMorning = w; else d.wEvening = w;
+      save();
+    }
+    else if (a === 'cam') { document.getElementById('cam').click(); return; }
+    else if (a === 'gal') { document.getElementById('gal').click(); return; }
+    else if (a === 'photo-clear') { ui.photo = null; }
+    else if (a === 'meal-add') {
+      const name = val('m-name').trim(); const kcal = num(val('m-kcal'));
+      if (!name) return notify('Напиши, что ты съел(а).');
+      if (kcal === null || kcal < 0 || kcal > 5000) return notify('Укажи калории числом от 0 до 5000.');
+      const clamp = (x) => Math.max(0, Math.min(Math.round(num(x) || 0), 1000));
+      const now = new Date();
+      day().meals.push({ name: name.slice(0, 60), kcal: Math.round(kcal), protein: clamp(val('m-p')), fat: clamp(val('m-f')), carbs: clamp(val('m-c')),
+        time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') });
+      ui.photo = null; save();
+    }
+    else if (a === 'meal-del') { day().meals.splice(Number(v), 1); save(); }
+    else if (a === 'chat-send') {
+      const text = val('chat-in').trim();
+      if (!text) return;
+      db.chat.push({ me: true, text: text.slice(0, 500) });
+      db.chat.push({ me: false, text: 'Спасибо! Умные ответы AI подключим на следующем этапе, когда у приложения появится сервер. Пока загляни в раздел «Питание», там уже можно вести дневник.' });
+      db.chat = db.chat.slice(-30); save();
+    }
+    else if (a === 'topup-pick') { ui.topup = Number(v); }
+    else if (a === 'promo') { ui.modal = 'promo'; }
+    else if (a === 'pet') { ui.modal = 'pet'; }
+    else if (a === 'pet-save') {
+      const name = val('pet-in').replace(/[\u0000-\u001F\u007F<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+      if (!name) return notify('Напиши имя — хотя бы одну букву.');
+      db.petName = name; save(); pushProfile(); ui.modal = null;
+      render(); burst(null); notify('Теперь талисмана зовут ' + name + '!');
+      return;
+    }
+    else if (a === 'pet-reset') { delete db.petName; save(); pushProfile(); ui.modal = null; }
+    else if (a === 'modal-close') { ui.modal = null; }
+    else if (a === 'promo-go') {
+      const code = val('promo-in').trim().toUpperCase();
+      if (!/^[A-Z0-9А-ЯЁ_-]{3,24}$/.test(code)) return notify('Проверь промокод: только буквы и цифры, от 3 до 24 символов.');
+      run(async () => {
+        const r = await api('promo', { code });
+        notify(r.message);
+        if (r.ok) { ui.modal = null; await refresh(); burst(null); }
+      });
+      return;
+    }
+    else if (a === 'news') {
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(SETTINGS.newsUrl); else window.open(SETTINGS.newsUrl, '_blank');
+      return;
+    }
+    else if (a === 'ref-copy') {
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => notify('Ссылка скопирована'), () => notify(v)); else notify(v);
+      return;
+    }
+    else if (a === 'ref-share') {
+      const url = 'https://t.me/share/url?url=' + encodeURIComponent(v) + '&text=' + encodeURIComponent('Мой личный AI-нутрициолог — попробуй!');
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+      return;
+    }
+    else if (a === 'pay') { pay(v); return; }
+    else if (a === 'pay-topup') { pay('topup', ui.topup || 150); return; }
+    else if (a === 'buy-bal') {
+      run(async () => {
+        const r = await api('buy_balance', { kind: v });
+        if (!r.ok) return notify(r.message);
+        srv = r; render(); burst(null); notify(r.message);
+      });
+      return;
+    }
+    else if (a === 'trial') {
+      run(async () => {
+        const r = await api('trial');
+        notify(r.message);
+        if (r.ok) { await refresh(); burst(null); }
+      });
+      return;
+    }
+    else if (a === 'withdraw') { ui.modal = 'withdraw'; }
+    else if (a === 'wd-go') {
+      const amount = parseInt(val('wd-amount'), 10);
+      const to = val('wd-to').trim();
+      if (!amount || amount < 1) return notify('Напиши, сколько звёзд вывести.');
+      if (!/^@?[A-Za-z0-9_]{5,32}$/.test(to)) return notify('Напиши юзернейм получателя, например @ivan_petrov.');
+      run(async () => {
+        const r = await api('withdraw', { amount, to });
+        notify(r.message);
+        if (r.ok) { ui.modal = null; await refresh(); }
+      });
+      return;
+    }
+    else if (a === 'soon') { notify('Эта функция появится на следующем этапе.'); return; }
+    render();
+    if (a === 'tab' || a === 'sub' || a === 'ob-next' || a === 'ob-back' || a === 'edit-profile') window.scrollTo(0, 0);
+  });
+
+  makeSnow();
+  render();
+  refresh();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 </script>
 </body>
 </html>
