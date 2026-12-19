@@ -616,8 +616,12 @@
       '<button class="iconbtn" data-a="meal-del" data-v="' + i + '" aria-label="Удалить" style="width:36px;height:36px">×</button></div>').join('');
     const photo = ui.photo
       ? '<div class="scan"><img src="' + ui.photo + '" alt="Фото еды"><div class="scanline"></div></div>' +
-        '<p class="small muted" style="margin:0">Скоро AI будет сам находить блюдо на фото и считать калории, белки, жиры и углеводы. Пока впиши данные ниже.</p>' +
-        '<button class="btn soft" data-a="photo-clear" style="height:40px;font-size:13px">Убрать фото</button>'
+        (ui.foodNote ? '<div class="card small" style="background:var(--sand)">🤖 ' + esc(ui.foodNote) + '</div>' : '') +
+        (srv && srv.ai
+          ? '<div class="grid2"><button class="btn" data-a="photo-ai">🤖 Посчитать с AI</button><button class="btn soft" data-a="photo-clear">Убрать фото</button></div>' +
+            '<span class="small muted">Фото сегодня: осталось ' + srv.ai.photos + ' из ' + srv.ai.photos_limit + '</span>'
+          : '<p class="small muted" style="margin:0">Подсчёт калорий по фото доступен с подпиской. Пока впиши данные ниже.</p>' +
+            '<button class="btn soft" data-a="photo-clear" style="height:40px;font-size:13px">Убрать фото</button>')
       : '<div class="grid2"><button class="btn" data-a="cam">📷 Сфотографировать</button><button class="btn soft" data-a="gal">🖼 Из галереи</button></div>';
     return '<div class="screen stack">' +
       '<div class="between"><h1 class="serif" style="font-size:28px">Питание</h1>' + balanceChip() + '</div>' +
@@ -627,24 +631,41 @@
         '<div class="stack" style="flex:1">' + macro('Белки', t.protein, n.protein, '#8A5A3C') + macro('Жиры', t.fat, n.fat, '#B08B6B') + macro('Углеводы', t.carbs, n.carbs, '#D3B48F') + '</div></div></div>' +
       '<div class="card stack glow"><b>Фото еды</b>' + photo + '</div>' +
       '<div class="card stack"><b>Добавить еду</b>' +
-        '<input class="field" id="m-name" placeholder="Что съел(а)? Например: омлет" aria-label="Название блюда">' +
+        '<input class="field" id="m-name"' + (ui.prefill && ui.prefill.name !== undefined ? ' value="' + esc(ui.prefill.name) + '"' : '') + ' placeholder="Что съел(а)? Например: омлет" aria-label="Название блюда">' +
         '<div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">' +
-        '<input class="field" id="m-kcal" inputmode="numeric" placeholder="ккал" aria-label="Калории">' +
-        '<input class="field" id="m-p" inputmode="numeric" placeholder="Б, г" aria-label="Белки">' +
-        '<input class="field" id="m-f" inputmode="numeric" placeholder="Ж, г" aria-label="Жиры">' +
-        '<input class="field" id="m-c" inputmode="numeric" placeholder="У, г" aria-label="Углеводы"></div>' +
+        '<input class="field" id="m-kcal"' + (ui.prefill && ui.prefill.kcal !== undefined ? ' value="' + esc(ui.prefill.kcal) + '"' : '') + ' inputmode="numeric" placeholder="ккал" aria-label="Калории">' +
+        '<input class="field" id="m-p"' + (ui.prefill && ui.prefill.protein !== undefined ? ' value="' + esc(ui.prefill.protein) + '"' : '') + ' inputmode="numeric" placeholder="Б, г" aria-label="Белки">' +
+        '<input class="field" id="m-f"' + (ui.prefill && ui.prefill.fat !== undefined ? ' value="' + esc(ui.prefill.fat) + '"' : '') + ' inputmode="numeric" placeholder="Ж, г" aria-label="Жиры">' +
+        '<input class="field" id="m-c"' + (ui.prefill && ui.prefill.carbs !== undefined ? ' value="' + esc(ui.prefill.carbs) + '"' : '') + ' inputmode="numeric" placeholder="У, г" aria-label="Углеводы"></div>' +
         '<button class="btn" data-a="meal-add">Добавить</button></div>' +
       '<h2 class="serif" style="font-size:20px">Приёмы пищи</h2>' +
       (meals || '<p class="muted" style="margin:0">Пока пусто. Добавь первое блюдо.</p>') +
     '</div>';
   }
 
+  function aiContext() {
+    const t = totals(); const d = day();
+    return { eaten_kcal: t.kcal, eaten_protein: t.protein, eaten_fat: t.fat, eaten_carbs: t.carbs,
+      norm_today: normFor(new Date()), water_ml: d.water, weight_morning: d.wMorning || undefined };
+  }
+
   function screenAI() {
-    const msgs = db.chat.length ? db.chat : [{ me: false, text: 'Привет, ' + db.profile.name + '! Я ' + petName() + ', твой AI-нутрициолог. Скоро я смогу считать калории по фото, составлять рацион и помнить наши разговоры. Сейчас я ещё учусь.' }];
-    return '<div class="screen stack" style="min-height:70vh">' +
-      '<div class="between"><div class="row">' + finik(40) + '<h1 class="serif" style="font-size:24px">AI-нутрициолог</h1></div>' + balanceChip() + '</div>' +
-      '<div class="stack" style="flex:1">' + msgs.map((m) => '<div class="bubble ' + (m.me ? 'me' : 'ai') + '">' + esc(m.text) + '</div>').join('') + '</div>' +
-      '<div class="row card" style="padding:6px;border-radius:28px"><input class="field" id="chat-in" placeholder="Спроси про еду, сон или режим…" aria-label="Сообщение" style="border:none;background:transparent;box-shadow:none">' +
+    const head = '<div class="between"><div class="row">' + finik(40) + '<h1 class="serif" style="font-size:24px">AI-нутрициолог</h1></div>' + balanceChip() + '</div>';
+    if (srv && !srv.ai) {
+      return '<div class="screen stack">' + head +
+        '<div class="card stack center glow" style="padding:26px 18px"><div>' + finik(110) + '</div>' +
+        '<b style="font-size:20px">Привет! Я ' + esc(petName()) + '</b>' +
+        '<span class="muted" style="line-height:21px">Я помню твою цель и норму, отвечаю на вопросы о еде, сне и тренировках и считаю калории по фото. Я доступен с подпиской BASIC или PRO.</span>' +
+        '<button class="btn full" data-a="sub" data-v="plans">Посмотреть тарифы</button>' +
+        (srv.trial_used ? '' : '<span class="small muted">🎁 Или получи 3 дня PRO бесплатно за подписку на канал — в «Тарифах»</span>') + '</div></div>';
+    }
+    const hello = { me: false, text: 'Привет, ' + db.profile.name + '! Я ' + petName() + ', твой AI-нутрициолог. Спроси меня про еду, калории, сон или тренировки — я помню твою цель и норму.' };
+    const msgs = db.chat.length ? db.chat : [hello];
+    const left = srv && srv.ai ? '<span class="small muted" style="text-align:center">Осталось сегодня: ' + srv.ai.msgs + ' из ' + srv.ai.msgs_limit + ' сообщений</span>' : '';
+    return '<div class="screen stack" style="min-height:70vh">' + head +
+      '<div class="stack" style="flex:1">' + msgs.map((m) => '<div class="bubble ' + (m.me ? 'me' : 'ai') + '" style="white-space:pre-wrap">' + esc(m.text) + '</div>').join('') +
+      (ui.thinking ? '<div class="bubble ai muted">' + esc(petName()) + ' думает…</div>' : '') + '</div>' + left +
+      '<div class="row card" style="padding:6px;border-radius:28px"><input class="field" id="chat-in" maxlength="1000" placeholder="Спроси про еду, сон или режим…" aria-label="Сообщение" style="border:none;background:transparent;box-shadow:none">' +
       '<button class="iconbtn" data-a="chat-send" aria-label="Отправить" style="background:var(--choco);color:var(--card)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>' +
     '</div>';
   }
@@ -718,7 +739,7 @@
         '<span class="small" style="color:#E3CFB6">Можно вывести: ' + wd + ' ⭐</span></div>' + pending +
       '<div class="grid2"><button class="btn" data-a="sub" data-v="topup">Пополнить</button><button class="btn soft" data-a="withdraw">Вывести</button></div>' + promoCard() +
       '<p class="small muted" style="margin:0">Выводить можно звёзды за друзей и из промокодов. Пополненные звёзды идут на оплату подписки.</p>' +
-      '<button class="card between" data-a="sub" data-v="friends" style="cursor:pointer;font:inherit;color:inherit"><span class="row"><span style="font-size:20px">🤝</span><span style="text-align:left"><b>Пригласить друга</b><div class="small muted">50% с каждой его покупки — сразу на баланс</div></span></span><span>›</span></button>' +
+      '<button class="card between" data-a="sub" data-v="friends" style="cursor:pointer;font:inherit;color:inherit"><span class="row"><span style="font-size:20px">🤝</span><span style="text-align:left"><b>Пригласить друга</b><div class="small muted">30% с каждой его покупки — сразу на баланс</div></span></span><span>›</span></button>' +
     '</div>';
   }
 
@@ -754,7 +775,7 @@
     const earned = friends.reduce((s, f) => s + (f.bonus || 0), 0);
     const stat = (v, l) => '<div class="card stack center" style="gap:2px;padding:12px 6px"><b style="font-size:22px">' + v + '</b><span class="small muted">' + l + '</span></div>';
     return '<div class="screen stack">' + header('Друзья') +
-      '<div class="card dark glow stack"><b style="font-size:18px">50% с каждой покупки друга</b><span class="small" style="color:#E3CFB6">Друг купил PRO — тебе сразу 75 ⭐, BASIC — 50 ⭐</span>' +
+      '<div class="card dark glow stack"><b style="font-size:18px">30% с каждой покупки друга</b><span class="small" style="color:#E3CFB6">Друг купил PRO — тебе сразу 45 ⭐, BASIC — 30 ⭐</span>' +
         '<div class="row" style="background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px"><span class="small" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(link) + '</span></div>' +
         '<div class="grid2"><button class="btn soft" data-a="ref-copy" data-v="' + esc(link) + '">Скопировать</button><button class="btn" data-a="ref-share" data-v="' + esc(link) + '">Поделиться</button></div></div>' +
       '<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + stat(friends.length, 'перешли') + stat(bought, 'купили') + stat(earned + ' ⭐', 'заработано') + '</div>' +
@@ -851,13 +872,16 @@
       const c = document.createElement('canvas');
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      ui.photo = c.toDataURL('image/jpeg', 0.82);
+      ui.photo = c.toDataURL('image/jpeg', 0.82); ui.prefill = null; ui.foodNote = null;
       URL.revokeObjectURL(url); render();
     };
     img.onerror = () => { URL.revokeObjectURL(url); notify('Не получилось открыть фото. Попробуй другое.'); };
     img.src = url;
   }
   document.getElementById('cam').addEventListener('change', onPhoto);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.id === 'chat-in') { e.preventDefault(); const b = document.querySelector('[data-a="chat-send"]'); if (b) b.click(); }
+  });
   document.getElementById('gal').addEventListener('change', onPhoto);
 
   document.addEventListener('click', (e) => {
@@ -917,7 +941,7 @@
     }
     else if (a === 'cam') { document.getElementById('cam').click(); return; }
     else if (a === 'gal') { document.getElementById('gal').click(); return; }
-    else if (a === 'photo-clear') { ui.photo = null; }
+    else if (a === 'photo-clear') { ui.photo = null; ui.prefill = null; ui.foodNote = null; }
     else if (a === 'meal-add') {
       const name = val('m-name').trim(); const kcal = num(val('m-kcal'));
       if (!name) return notify('Напиши, что ты съел(а).');
@@ -926,15 +950,37 @@
       const now = new Date();
       day().meals.push({ name: name.slice(0, 60), kcal: Math.round(kcal), protein: clamp(val('m-p')), fat: clamp(val('m-f')), carbs: clamp(val('m-c')),
         time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') });
-      ui.photo = null; save();
+      ui.photo = null; ui.prefill = null; ui.foodNote = null; save();
     }
     else if (a === 'meal-del') { day().meals.splice(Number(v), 1); save(); }
     else if (a === 'chat-send') {
-      const text = val('chat-in').trim();
-      if (!text) return;
-      db.chat.push({ me: true, text: text.slice(0, 500) });
-      db.chat.push({ me: false, text: 'Спасибо! Умные ответы AI подключим на следующем этапе, когда у приложения появится сервер. Пока загляни в раздел «Питание», там уже можно вести дневник.' });
-      db.chat = db.chat.slice(-30); save();
+      const text = val('chat-in').trim().slice(0, 1000);
+      if (!text || busy) return;
+      db.chat.push({ me: true, text }); db.chat = db.chat.slice(-40); save();
+      ui.thinking = true; render(); window.scrollTo(0, document.body.scrollHeight);
+      run(async () => {
+        try {
+          const r = await api('chat', { text, context: aiContext() });
+          if (r.ok) { db.chat.push({ me: false, text: r.reply }); if (srv) srv.ai = r.ai; }
+          else { db.chat.push({ me: false, text: r.message }); if (r.locked) await refresh(); }
+        } finally { ui.thinking = false; db.chat = db.chat.slice(-40); save(); render(); window.scrollTo(0, document.body.scrollHeight); }
+      });
+      return;
+    }
+    else if (a === 'photo-ai') {
+      if (!ui.photo) return;
+      el.disabled = true; el.textContent = 'Считаю…';
+      run(async () => {
+        try {
+          const r = await api('photo', { image: ui.photo, context: aiContext() });
+          if (!r.ok) { notify(r.message); return; }
+          const f = r.food;
+          ui.prefill = { name: f.name + (f.grams ? ' (~' + f.grams + ' г)' : ''), kcal: f.kcal, protein: f.protein, fat: f.fat, carbs: f.carbs };
+          ui.foodNote = f.name + ': ~' + f.kcal + ' ккал, Б ' + f.protein + ' · Ж ' + f.fat + ' · У ' + f.carbs + ' г. ' + (f.comment || '') + ' Проверь цифры и нажми «Добавить».';
+          if (srv) srv.ai = r.ai;
+        } finally { render(); }
+      });
+      return;
     }
     else if (a === 'topup-pick') { ui.topup = Number(v); }
     else if (a === 'promo') { ui.modal = 'promo'; }
