@@ -29,7 +29,8 @@
   }
   #app { max-width: 480px; margin: 0 auto; padding: 18px 16px 110px; }
   #app > .screen { animation: rise .38s cubic-bezier(.2, .8, .2, 1) both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+  .screen:has(.ob-foot) { padding-bottom: 110px; }
   h1, h2 { margin: 0; }
   .serif { font-family: Lora, Georgia, serif; }
   .row { display: flex; align-items: center; gap: 10px; }
