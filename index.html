@@ -18,6 +18,7 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { background: var(--bg); }
+  :root { --keyboard-inset: 0px; }
   body {
     margin: 0; color: var(--choco); font-family: Manrope, system-ui, sans-serif; min-height: 100vh;
     background:
@@ -87,7 +88,7 @@
   .bubble { max-width: 85%; padding: 12px 14px; font-size: 15px; line-height: 21px; border-radius: 20px; }
   .bubble.ai { align-self: flex-start; background: var(--glass); border-bottom-left-radius: 6px; box-shadow: var(--shadow); }
   .bubble.me { align-self: flex-end; background: linear-gradient(135deg, #A57A57, #8A5A3C); color: #fff; border-bottom-right-radius: 6px; }
-  nav { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 32px; background: rgba(59, 42, 30, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 34px -12px rgba(59, 42, 30, .7); z-index: 10; }
+  nav { position: fixed; left: 50%; bottom: calc(18px + var(--keyboard-inset)); transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 32px; background: rgba(59, 42, 30, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 34px -12px rgba(59, 42, 30, .7); z-index: 10; }
   nav button { height: 48px; min-width: 48px; border: none; border-radius: 24px; background: transparent; color: #E3CFB6; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; padding: 0 12px; cursor: pointer; transition: background .25s, padding .25s; }
   nav button.on { background: var(--bg); color: var(--choco); padding: 0 18px; box-shadow: 0 0 18px rgba(243, 233, 220, .45); }
   .hidden { display: none !important; }
@@ -103,7 +104,7 @@
   .choice .em { font-size: 22px; width: 28px; text-align: center; flex: none; }
   .choice .sub { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
   .choice.on { border-color: var(--brown); background: linear-gradient(135deg, #F3E2CC, #EAD3B6); box-shadow: var(--glow); }
-  .ob-foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(243, 233, 220, 0), var(--bg) 40%); z-index: 9; }
+  .ob-foot { position: fixed; left: 0; right: 0; bottom: var(--keyboard-inset); padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(243, 233, 220, 0), var(--bg) 40%); z-index: 9; }
   .ob-foot .btn { display: block; max-width: 448px; margin: 0 auto; width: 100%; height: 56px; font-size: 16px; }
   .bignum { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
   .bignum input { width: 170px; height: 84px; text-align: center; font-size: 46px; font-weight: 800; border-radius: 24px; }
@@ -183,6 +184,48 @@
 
   // ---------- Telegram ----------
   const tg = window.Telegram && window.Telegram.WebApp;
+
+  // Поднимаем фиксированные элементы над экранной клавиатурой (особенно iOS Telegram).
+  (function setupKeyboardLayout() {
+    const root = document.documentElement;
+    const viewport = window.visualViewport;
+    let blurTimer = null;
+
+    function updateKeyboardInset() {
+      if (!viewport) {
+        root.style.setProperty('--keyboard-inset', '0px');
+        return;
+      }
+      const layoutHeight = root.clientHeight || window.innerHeight;
+      const keyboardHeight = Math.max(0, Math.round(
+        layoutHeight - viewport.height - viewport.offsetTop
+      ));
+      root.style.setProperty('--keyboard-inset',
+        keyboardHeight > 100 ? keyboardHeight + 'px' : '0px');
+    }
+
+    if (viewport) {
+      viewport.addEventListener('resize', updateKeyboardInset);
+      viewport.addEventListener('scroll', updateKeyboardInset);
+    }
+    window.addEventListener('resize', updateKeyboardInset);
+    document.addEventListener('focusin', (event) => {
+      if (!event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
+      clearTimeout(blurTimer);
+      setTimeout(() => {
+        updateKeyboardInset();
+        event.target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }, 250);
+    });
+    document.addEventListener('focusout', () => {
+      clearTimeout(blurTimer);
+      blurTimer = setTimeout(updateKeyboardInset, 220);
+    });
+    if (tg && typeof tg.onEvent === 'function') {
+      tg.onEvent('viewportChanged', updateKeyboardInset);
+    }
+    updateKeyboardInset();
+  })();
   if (tg) {
     tg.ready();
     tg.expand();
